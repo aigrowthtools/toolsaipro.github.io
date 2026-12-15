@@ -255,7 +255,12 @@
   function injectCards() {
     if (typeof TOOLS_DATA === "undefined") return;
     var tools = TOOLS_DATA.filter(function(t){ return t.status === "active"; });
-    
+    document.querySelectorAll("[data-total]").forEach(function(el) { el.textContent = tools.length; });
+    document.querySelectorAll(".why-desc").forEach(function(el) {
+      if (/All \d+ tools are completely free/.test(el.textContent)) {
+        el.textContent = el.textContent.replace(/All \d+ tools are completely free/, "All " + tools.length + " tools are completely free");
+      }
+    });
     if (PAGE === "home" || PAGE === "hub") {
       var grid = document.getElementById("toolsGrid");
       if (!grid) return;
@@ -317,7 +322,14 @@
         return t.link !== current && !current.endsWith(t.link.replace("/", "")); 
       });
 
-      var finalSelection = filtered.slice(0, 6); 
+      var currentTool = tools.find(function(t) { return t.link === current; });
+      var finalSelection = filtered.filter(function(t) { return currentTool && t.cat === currentTool.cat; }).concat(filtered.filter(function(t) { return !currentTool || t.cat !== currentTool.cat; })).slice(0, 6);
+      document.querySelectorAll(".oft-sub").forEach(function(el) {
+        el.textContent = "Explore " + tools.length + " free online tools. No signup required. PDF Unlock and Password Protect use server processing.";
+      });
+      document.querySelectorAll(".oft-view-all").forEach(function(el) {
+        el.textContent = "View All " + tools.length + " Free Tools →";
+      }); 
       oftGrid.innerHTML = finalSelection.map(oftCard).join("");
     }
   }
@@ -365,12 +377,12 @@
         ".oft-icon-wrap.c-calc { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); }",
         ".oft-icon-wrap svg { width: 24px; height: 24px; }",
         ".oft-tool-name { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.3; }",
-        ".oft-tool-desc-block { font-size: 11px; color: #6b6b80; line-height: 1.6; margin: 0 0 14px 0; padding: 0; text-align: center; }",
+        ".oft-tool-desc-block { font-size: 11px; color: #a0a0b4; line-height: 1.6; margin: 0 0 14px 0; padding: 0; text-align: center; }",
         ".oft-badge-wrap { margin-top: auto; display: block; }",
         ".oft-badge { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; }",
-        ".oft-badge.free { background: rgba(67,233,123,0.12); color: #43e97b; border: 1px solid rgba(67,233,123,0.22); }",
-        ".oft-badge.new { background: rgba(247,151,30,0.12); color: #f7971e; border: 1px solid rgba(247,151,30,0.22); }",
-        ".oft-badge.pro { background: rgba(108,99,255,0.12); color: #8b83ff; border: 1px solid rgba(108,99,255,0.22); }",
+        ".oft-badge.free, .oft-badge.badge-free { background: rgba(67,233,123,0.12); color: #43e97b; border: 1px solid rgba(67,233,123,0.22); }",
+        ".oft-badge.new, .oft-badge.badge-new { background: rgba(247,151,30,0.12); color: #f7971e; border: 1px solid rgba(247,151,30,0.22); }",
+        ".oft-badge.pro, .oft-badge.badge-pro { background: rgba(108,99,255,0.12); color: #8b83ff; border: 1px solid rgba(108,99,255,0.22); }",
         " ",
         "/* 📱 PERFECT STACKED SINGLE COLUMN RESPONSIVE GRID FOR MOBILE */",
         "@media (max-width: 768px) {",
