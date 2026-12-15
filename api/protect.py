@@ -3,6 +3,7 @@ import json
 import base64
 import io
 from pypdf import PdfReader, PdfWriter
+from pypdf.constants import UserAccessPermissions
 
 class handler(BaseHTTPRequestHandler):
     def do_OPTIONS(self):
@@ -22,6 +23,9 @@ class handler(BaseHTTPRequestHandler):
             user_pwd = data.get('userPassword', '')
             owner_pwd = data.get('ownerPassword', '')
             
+            if not owner_pwd.strip() or owner_pwd == user_pwd:
+                raise ValueError("Choose a separate owner password.")
+
             file_bytes = base64.b64decode(file_b64)
             
             input_pdf = PdfReader(io.BytesIO(file_bytes))
@@ -31,8 +35,11 @@ class handler(BaseHTTPRequestHandler):
                 output_pdf.add_page(page)
                 
             output_pdf.encrypt(
-                user_password=user_pwd if user_pwd else None,
-                owner_password=owner_pwd if owner_pwd else "toolsaipro_master",
+                user_password=user_pwd,
+                owner_password=owner_pwd,
+                # PDF permission bits 7, 8 and 13–32 are reserved and must be set.
+                # Preserve accessibility while requesting no printing, edits or copying.
+                permissions_flag=UserAccessPermissions(0xFFFFF2C0),
                 algorithm="AES-256"
             )
             

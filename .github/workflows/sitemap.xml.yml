@@ -19,6 +19,7 @@ jobs:
       uses: cicirello/generate-sitemap@v1
       with:
         base-url-path: https://toolsaipro.in/
+        exclude-paths: google34444f23585bcf1b.html
         include-pdf: false
         include-img: false
 
