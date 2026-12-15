@@ -1,7 +1,7 @@
 /**
  * ToolsAI Pro — Master Tools Data
  * ================================
- * Updated Master List — 23 Tools Total
+ * Active tools are counted at render time
  * EMI & SIP Calculators added dynamically with automation support.
  */
 
@@ -90,7 +90,7 @@ var TOOLS_DATA = [
     id: 20,
     title: "Free PDF Unlocker",
     desc: "Remove password protection from PDF files instantly.",
-    descLong: "Securely unlock protected PDFs and remove printing/editing restrictions directly in your browser without uploading files to any server.",
+    descLong: "Use a known password to unlock an authorized PDF. The file and password are sent to a server.",
     link: "/pdf-unlock.html",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>',
     emoji: "🔓",
@@ -103,7 +103,7 @@ var TOOLS_DATA = [
     id: 21,
     title: "PDF Password Protector",
     desc: "Add password protection and encryption to PDFs.",
-    descLong: "Securely lock your PDFs with open passwords, owner restrictions, and AES-256 encryption directly in your browser.",
+    descLong: "Set PDF passwords using server processing. Use only non-sensitive files and unique passwords.",
     link: "/pdf-password-protect.html",
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
     emoji: "🔐",
