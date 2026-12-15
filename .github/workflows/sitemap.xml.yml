@@ -19,7 +19,7 @@ jobs:
       uses: cicirello/generate-sitemap@v1
       with:
         base-url-path: https://toolsaipro.in/
-        exclude-paths: google34444f23585bcf1b.html
+        exclude-paths: google34444f23585bcf1b.html blog/how-to-calculate-percentage.html blog/how-to-merge-pdf-online.html blog/how-to-unlock-pdf-online.html blog/how-to-convert-pdf-to-jpg-online.html pdf-unlocker.html
         include-pdf: false
         include-img: false
 
