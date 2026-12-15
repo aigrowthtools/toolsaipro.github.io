@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ToolsAI Pro - Free Online Tools | PDF, Image, Password, QR, GST, BMI Calculator</title>
   <link rel="icon" type="image/png" href="1000425998.png">  
-<meta name="description" content="ToolsAI Pro offers 23 free online tools: PDF Merger, Image Compressor, QR Generator, Color Picker, Password Generator, GST Calculator, BMI Calculator and more. No signup needed.">
+<meta name="description" content="ToolsAI Pro offers free online tools: PDF Merger, Image Compressor, QR Generator, Color Picker, Password Generator, GST Calculator, BMI Calculator and more. No signup needed.">
 <meta name="keywords" content="free online tools, PDF merger, image compressor, QR code generator, password generator, GST calculator, BMI calculator, color picker, word counter, age calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/">
@@ -189,7 +189,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
 <div id="navbar-placeholder"></div>
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-badge"><span class="dot"></span> 23 Free Tools — No Signup Required</div>
+  <div class="hero-badge"><span class="dot"></span> <span data-total></span> Free Tools — No Signup Required</div>
   <h1>
     <span class="h1-line1"><span class="h1-g1">Smart Tools</span> for</span>
     <span class="h1-line1"><span class="h1-g2">Everyone</span></span>
@@ -199,33 +199,55 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
   <!-- SEARCH -->
   <div class="search-wrap">
     <div class="search-glass">
-      <span class="search-icon">🔍</span>
-      <input class="search-inp" id="searchInp" type="text" placeholder="Search tools... PDF, QR, GST, BMI...">
-      <button class="search-btn" onclick="document.getElementById('searchInp').focus()">Search</button>
+      <span class="search-icon" aria-label="Search">🔍</span>
+      <input class="search-inp" id="searchInp" type="text" aria-label="Search tools" placeholder="Search tools... PDF, QR, GST, BMI...">
+      <button class="search-btn">Search</button>
     </div>
   </div>
 </div>
 
 <!-- STATS -->
 <div class="stats-row">
-  <div class="stat-item"><span class="stat-n"><span>20+</span></span><div class="stat-l">Free Tools</div></div>
+  <div class="stat-item"><span class="stat-n"><span data-total></span></span><div class="stat-l">Free Tools</div></div>
   <div class="stat-item"><span class="stat-n"><span>₹0</span></span><div class="stat-l">Cost Forever</div></div>
   <div class="stat-item"><span class="stat-n"><span>0</span></span><div class="stat-l">Signup Needed</div></div>
-  <div class="stat-item"><span class="stat-n"><span>100%</span></span><div class="stat-l">Browser Based</div></div>
-  <div class="stat-item"><span class="stat-n"><span>🔒</span></span><div class="stat-l">Private & Secure</div></div>
+
+
 </div>
 
 <!-- TOOLS GRID -->
 <div class="tools-section">
   <div class="sec-header">
     <span class="sec-title">All Tools</span>
-    <span class="sec-count" id="toolCount">17 tools</span>
+    <span class="sec-count" id="toolCount" role="status"></span>
   </div>
-  <div class="no-results" id="noResults"><span>🔍</span>No tools found for "<span id="searchQuery"></span>"</div>
+  <div class="no-results" id="noResults"><span>🔍</span>No tools found for "<b id="searchQuery"></b>"</div>
   <div class="tools-grid" id="toolsGrid">
-
-    
-
+    <a style="color:inherit" href="/pdf-merger.html">Free PDF Merger Online</a>
+    <a style="color:inherit" href="/images-to-pdf.html">Free Images to PDF Converter Online</a>
+    <a style="color:inherit" href="/pdf-splitter.html">Free PDF Split Tool Online</a>
+    <a style="color:inherit" href="/id-card-merger.html">ID Card &amp; Document Merger</a>
+    <a style="color:inherit" href="/pdf-compressor.html">Free PDF Compressor Online</a>
+    <a style="color:inherit" href="/pdf-to-jpg.html">PDF to JPG Converter</a>
+    <a style="color:inherit" href="/pdf-unlock.html">Free PDF Unlocker</a>
+    <a style="color:inherit" href="/pdf-password-protect.html">PDF Password Protector</a>
+    <a style="color:inherit" href="/image-compressor.html">Free Image Compressor Online</a>
+    <a style="color:inherit" href="/webp-to-jpg.html">Free All-in-One Image Converter</a>
+    <a style="color:inherit" href="/qr-generator.html">Free Universal QR Code Generator</a>
+    <a style="color:inherit" href="/color-picker.html">Advanced Color Picker &amp; Palette Generator</a>
+    <a style="color:inherit" href="/password-generator.html">Ultra-Secure Password Generator</a>
+    <a style="color:inherit" href="/word-counter.html">Pro Word &amp; Character Counter</a>
+    <a style="color:inherit" href="/age-calculator.html">Pro Age Calculator Online</a>
+    <a style="color:inherit" href="/gst-calculator.html">Pro GST Calculator Online Free</a>
+    <a style="color:inherit" href="/percentage-calculator.html">Free Percentage Calculator</a>
+    <a style="color:inherit" href="/emi-calculator.html">Free EMI Calculator Online</a>
+    <a style="color:inherit" href="/sip-calculator.html">Free SIP Calculator Online</a>
+    <a style="color:inherit" href="/bmi-calculator.html">Pro BMI Calculator Online Free</a>
+    <a style="color:inherit" href="/unit-converter.html">All-in-One Unit Converter Pro Online</a>
+    <a style="color:inherit" href="/ai-prompt-generator.html">Free AI Prompt Generator</a>
+    <a style="color:inherit" href="/youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a>
+    <a style="color:inherit" href="/photo-collage-maker.html">Free Photo Collage Maker Online</a>
+    <a style="color:inherit" href="/image-resizer.html">Free Image Resizer Online</a>
   </div>
 </div>
 
@@ -235,8 +257,8 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
     <span class="sec-title">Why ToolsAI Pro?</span>
   </div>
   <div class="why-grid">
-    <div class="why-card"><div class="wi">🔒</div><div class="wn">100% Private</div><div class="wd">All processing happens in your browser. Files never leave your device or reach any server.</div></div>
-    <div class="why-card"><div class="wi">⚡</div><div class="wn">Instant Results</div><div class="wd">Every tool delivers results in seconds — no loading, no waiting, no server delays.</div></div>
+    <div class="why-card"><div class="wi">🔒</div><div class="wn">File processing</div><div class="wd">PDF Unlock and PDF Password Protect send your PDF and any passwords you enter to a server hosted on Vercel for processing.</div></div>
+    <div class="why-card"><div class="wi">⚡</div><div class="wn">Instant Results</div><div class="wd">Calculators run in your browser. Online tools also depend on your connection.</div></div>
     <div class="why-card"><div class="wi">📱</div><div class="wn">Works Everywhere</div><div class="wd">Fully optimised for Android, iPhone, tablet and desktop in any modern browser.</div></div>
     <div class="why-card"><div class="wi">🆓</div><div class="wn">Free Forever</div><div class="wd">No subscription, no hidden fees, no premium tiers. Every tool is free for everyone always.</div></div>
   </div>
@@ -247,7 +269,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
   <div class="about-card">
     <h2>About ToolsAI Pro</h2>
     <p>ToolsAI Pro is a free online tools platform built to make everyday digital tasks simple, fast and accessible to everyone. Whether you need to merge PDF documents, compress images for your website, generate secure passwords, create QR codes for your business, calculate GST for invoices, check your BMI or convert between units — we have built a dedicated tool for every need.</p>
-    <p>Every tool on ToolsAI Pro runs entirely within your web browser. This means your files, data and personal information never leave your device. We never upload your files to any server, we never store your data and we never share anything with third parties. Our commitment to privacy is absolute and unconditional.</p>
+    <p>PDF Unlock and PDF Password Protect send your PDF and any passwords you enter to a server hosted on Vercel for processing. See our <a href="/privacy.html">privacy policy</a> for details.</p>
     <p>ToolsAI Pro is continuously growing. We regularly add new tools based on what users need most. All tools are tested on both desktop and mobile to ensure they work perfectly on every device. If you have a suggestion for a new tool, we would love to hear from you via our Contact page.</p>
   </div>
 </div>
@@ -258,7 +280,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
     <div class="footer-top">
       <div class="footer-brand">
     <a class="footer-logo" href="index.html">Tools<span>AI</span><em>Pro</em></a>
-    <p class="footer-desc">Free, private and browser-based online tools for everyone. No signup. No data uploads. No cost. Ever.</p>
+    <p class="footer-desc">Free online tools for everyone. No signup required. Ever.</p>
     <p style="margin-top:10px;font-size:11px;color:var(--mu);">📧 toolsaipro.in@gmail.com</p>
 </div>
       <div>
@@ -275,7 +297,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-copy"><strong>ToolsAI Pro</strong> — Free Online Tools | No Signup | 100% Private</div>
+      <div class="footer-copy"><strong>ToolsAI Pro</strong> — Free Online Tools | No Signup</div>
       <div class="footer-pages">
         <a href="about.html">About</a>
         <a href="tools-hub.html">Tools Hub</a>
