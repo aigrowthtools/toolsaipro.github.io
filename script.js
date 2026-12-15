@@ -40,6 +40,7 @@
     '          <a class="dm-item" href="/how-to-unlock-pdf-online.html"><span class="dm-icon">🔓</span>Unlock PDF Guide</a>',
     '          <a class="dm-item" href="/how-to-calculate-emi.html"><span class="dm-icon">📊</span>EMI Loan Guide</a>',
     '          <a class="dm-item" href="/blog-percentage-calculator.html"><span class="dm-icon">🔢</span>Percentage Guide</a>',
+    '      <a class="dm-item" href="/blog.html">All guides →</a>',
     '          <div class="dm-divider"></div>',
     '          <a class="dm-all" href="/tools-hub.html">View All Tools &nbsp;&#8594;</a>',
     '        </div>',
@@ -80,6 +81,7 @@
     '      <a class="dm-item" href="/how-to-unlock-pdf-online.html"><span class="dm-icon">🔓</span>Unlock PDF Guide</a>',
     '      <a class="dm-item" href="/how-to-calculate-emi.html"><span class="dm-icon">📊</span>EMI Loan Guide</a>',
     '      <a class="dm-item" href="/blog-percentage-calculator.html"><span class="dm-icon">🔢</span>Percentage Guide</a>',
+    '      <a class="dm-item" href="/blog.html">All guides →</a>',
     '    </div>',
     '  </div>',
     '  ',
@@ -208,7 +210,7 @@
     var path = window.location.pathname.replace(/\/$/, "");
     var file = path.split("/").pop() || "index.html";
     if (file === "" || file === "index.html") return "home";
-    if (file === "tools-hub.html" || file === "blog.html") return "hub";
+    if (file === "tools-hub.html") return "hub";
     return "tool";
   }
   var PAGE = detectPage();

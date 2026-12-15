@@ -501,7 +501,7 @@ footer a:hover{color:var(--a1);}
   <div class="seo-block">
     <h2>📊 BMI Categories — Complete Reference Table</h2>
     <p>The World Health Organization (WHO) defines the following official BMI categories for adults aged 18 and above:</p>
-    <table class="compare-table">
+    <div style="overflow-x:auto;max-width:100%" tabindex="0"><table class="compare-table">
       <tr><th>BMI Range</th><th>Category</th><th>Health Risk</th><th>Action</th></tr>
       <tr><td class="mono">&lt; 18.5</td><td class="good">Underweight</td><td>Malnutrition, anaemia, weak immunity</td><td>Increase calorie intake, consult doctor</td></tr>
       <tr><td class="mono">18.5 – 24.9</td><td class="good">Normal Weight ✅</td><td>Lowest risk — optimal health range</td><td>Maintain with balanced diet and exercise</td></tr>
@@ -509,7 +509,7 @@ footer a:hover{color:var(--a1);}
       <tr><td class="mono">30.0 – 34.9</td><td class="bad">Obese Class I</td><td>High risk — cardiovascular disease</td><td>Medical supervision recommended</td></tr>
       <tr><td class="mono">35.0 – 39.9</td><td class="bad">Obese Class II</td><td>Very high risk — multiple conditions</td><td>Consult healthcare professional urgently</td></tr>
       <tr><td class="mono">≥ 40.0</td><td class="bad">Extremely Obese</td><td>Extremely high risk — life threatening</td><td>Immediate medical intervention needed</td></tr>
-    </table>
+    </table></div>
     <div class="highlight-box">
       <p>🌏 <strong>Important for South Asian populations:</strong> Research has shown that people of South Asian, Southeast Asian and East Asian descent tend to develop obesity-related health complications at lower BMI values than Caucasian populations. Many health organisations in India recommend using adjusted cut-off points: Overweight at BMI ≥ 23 and Obese at BMI ≥ 27.5 for South Asian adults.</p>
     </div>
@@ -1074,7 +1074,7 @@ function copyResult(){
     "Category: " + cat,
     "Ideal Weight Range: " + ideal,
     "",
-    "Calculated by ToolsAI Pro — toolsaipro.github.io"
+    "Calculated by ToolsAI Pro — toolsaipro.in"
   ].join("\n");
   navigator.clipboard.writeText(text).then(function(){
     showToast("Results copied!");

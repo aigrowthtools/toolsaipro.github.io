@@ -844,7 +844,7 @@ function calculateAge(){
   /* ══ UPDATE DOM ══ */
   document.getElementById("ageYears").innerHTML = years + '<span>yrs</span>';
   document.getElementById("ageSub").innerHTML =
-    '<strong>' + years + ' years</strong>, ' + months + ' months &amp; ' + days + ' days old';
+    '<strong>' + years + (years === 1 ? ' year' : ' years') + '</strong>, ' + months + (months === 1 ? ' month' : ' months') + ' &amp; ' + days + (days === 1 ? ' day old' : ' days old');
 
   document.getElementById("statMonths").textContent = totalMonths.toLocaleString();
   document.getElementById("statWeeks").textContent  = totalWeeks.toLocaleString();
@@ -948,7 +948,7 @@ function copyResult(){
     "Generation:    " + document.getElementById("infoGen").textContent,
     "Chinese Zodiac:" + document.getElementById("infoChinese").textContent,
     "",
-    "Calculated by ToolsAI Pro — toolsaipro.github.io"
+    "Calculated by ToolsAI Pro — toolsaipro.in"
   ].join("\n");
 
   navigator.clipboard.writeText(text).then(function(){
