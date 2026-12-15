@@ -181,12 +181,15 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
 @media(max-width:1000px){.tools-grid{grid-template-columns:repeat(3,1fr);}.why-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:700px){.tools-grid{grid-template-columns:repeat(2,1fr);}.footer-top{grid-template-columns:1fr;gap:24px;}.why-grid{grid-template-columns:repeat(2,1fr);}nav{padding:0 16px;}.stats-row{flex-direction:row;}.hero{padding:50px 20px 36px;}}
 @media(max-width:480px){.tools-grid{grid-template-columns:1fr;}.why-grid{grid-template-columns:1fr;}.hero h1{letter-spacing:-1.5px;}}
+
+.hero-badge{color:#bdbaff}.hero-sub{color:#c5c5d8}.footer-links a,.footer-pages a{display:inline-flex;align-items:center;min-height:32px;padding-block:4px}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
 <div id="navbar-placeholder"></div>
+<main id="main-content">
 <!-- HERO -->
 <div class="hero">
   <div class="hero-badge"><span class="dot"></span> <span data-total></span> Free Tools — No Signup Required</div>
@@ -270,7 +273,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
     <h2>About ToolsAI Pro</h2>
     <p>ToolsAI Pro is a free online tools platform built to make everyday digital tasks simple, fast and accessible to everyone. Whether you need to merge PDF documents, compress images for your website, generate secure passwords, create QR codes for your business, calculate GST for invoices, check your BMI or convert between units — we have built a dedicated tool for every need.</p>
     <p>PDF Unlock and PDF Password Protect send your PDF and any passwords you enter to a server hosted on Vercel for processing. See our <a href="/privacy.html">privacy policy</a> for details.</p>
-    <p>ToolsAI Pro is continuously growing. We regularly add new tools based on what users need most. All tools are tested on both desktop and mobile to ensure they work perfectly on every device. If you have a suggestion for a new tool, we would love to hear from you via our Contact page.</p>
+    <p>ToolsAI Pro is continuously growing. We regularly add new tools based on what users need most. Our tools are designed for desktop and mobile browsers. If you have a suggestion for a new tool, we would love to hear from you via our Contact page.</p>
   </div>
 </div>
 
@@ -279,6 +282,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
   <h2><a href="/blog.html" style="color:#bdbaff">Practical guides</a></h2>
   <p><a style="color:inherit" href="/how-to-merge-id-card-online.html">Print both sides of a card on one sheet</a> · <a style="color:inherit" href="/how-to-merge-pdf-online.html">Combine scans and PDFs in order</a> · <a style="color:inherit" href="/blog-percentage-calculator.html">Calculate discounts and percentage changes</a></p>
 </section>
+</main>
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -313,7 +317,7 @@ footer{position:relative;z-index:1;margin-top:56px;border-top:1px solid rgba(255
   </div>
 </footer>
 
-<script src="/tools-data.js"></script>
-<script src="/script.js"></script>
+<script defer src="/tools-data.js"></script>
+<script defer src="/script.js"></script>
 </body>
 </html>
