@@ -428,6 +428,9 @@ var scheduleData=[];
 
 function setLoanType(type,btn){
   currentPreset=type;
+  tenureMode='years';
+  document.getElementById('yrBtn').classList.add('active');
+  document.getElementById('moBtn').classList.remove('active');
   var p=PRESETS[type];
   document.querySelectorAll('.ltab').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
@@ -494,12 +497,12 @@ function calc(){
   var N=tenureMode==='years'?T*12:T;
   var R=annualR/(12*100);
   var fee=P*feeP/100;
-  if(P<=0||R<=0||N<=0){
+  if(P<=0||R<0||N<=0||!Number.isInteger(N)||N>1200||feeP<0||prepay<0){
     document.getElementById('emiDisplay').textContent='₹0';
     return;
   }
   /* EMI Formula */
-  var emi=P*R*Math.pow(1+R,N)/(Math.pow(1+R,N)-1);
+  var emi=R===0?P/N:P*R/(-Math.expm1(-N*Math.log1p(R)));
   var totalPayment=emi*N;
   var totalInterest=totalPayment-P;
   /* Build schedule with prepayment */
@@ -511,13 +514,14 @@ function calc(){
     var intPart=balance*R;
     var prinPart=Math.min(emi-intPart,balance);
     balance-=prinPart;
-    scheduleData.push({month:m,emi:emi,principal:prinPart,interest:intPart,balance:Math.max(balance,0)});
+    scheduleData.push({month:m,emi:prinPart+intPart,principal:prinPart,interest:intPart,balance:Math.max(balance,0)});
     actualMonths=m;
     /* Annual prepayment */
     if(prepay>0 && m%12===0 && balance>0){
       var pp=Math.min(prepay,balance);
       balance-=pp;
       scheduleData[m-1].prepay=pp;
+      scheduleData[m-1].balance=Math.max(balance,0);
     }
   }
   /* Recalculate totals with prepayment */
@@ -598,7 +602,7 @@ function renderAmortTable(){
       var months=scheduleData.slice(y*12,(y+1)*12);
       yearly.push({
         year:y+1,
-        emi:months.reduce(function(s,r){return s+r.emi;},0),
+        emi:months.reduce(function(s,r){return s+r.emi+(r.prepay||0);},0),
         principal:months.reduce(function(s,r){return s+r.principal+(r.prepay||0);},0),
         interest:months.reduce(function(s,r){return s+r.interest;},0),
         balance:months[months.length-1].balance
