@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pro GST Calculator Online Free - Add & Remove GST, CGST SGST Breakdown | ToolsAI Pro</title>
   <link rel="icon" type="image/png" href="1000425998.png">  
-<meta name="description" content="Free Pro GST Calculator online. Add or remove GST instantly with 5%, 12%, 18%, 28% slabs. Detailed CGST, SGST and IGST breakdown. No signup required.">
+<meta name="description" content="Add or remove Indian GST at a rate from your invoice. Check the taxable amount, total and CGST, SGST or IGST breakdown with worked examples.">
 <meta name="keywords" content="GST calculator online free, add GST calculator, remove GST calculator, CGST SGST calculator, GST inclusive exclusive, India GST tool">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/gst-calculator.html">
@@ -178,7 +178,7 @@ footer a:hover{color:var(--a1);}
   <div class="breadcrumb"><a href="index.html">Home</a> › GST Calculator</div>
   <div class="tool-badge">🧾 Pro GST Tool — India</div>
   <h1>Pro <span>GST Calculator</span><br>Online Free</h1>
-  <p>Add or remove GST instantly with all Indian tax slabs — 5%, 12%, 18%, 28%. Detailed CGST, SGST and IGST breakdown for every calculation. No signup required.</p>
+  <p>Choose a preset or enter the GST rate on your invoice. See the base price, tax and total.</p>
 </div>
 
 <div class="tool-wrap">
@@ -198,26 +198,29 @@ footer a:hover{color:var(--a1);}
     </div>
 
     <!-- GST SLAB -->
-    <span class="slab-label">Select GST Slab</span>
+    <span class="slab-label">Example rates</span>
     <div class="slab-row">
       <button class="slab-btn" id="slab5" onclick="setSlab(5)">
         <span class="slab-pct">5%</span>
-        <span class="slab-name">Essential</span>
+
       </button>
       <button class="slab-btn active" id="slab18" onclick="setSlab(18)">
         <span class="slab-pct">18%</span>
-        <span class="slab-name">Standard</span>
+
       </button>
       <button class="slab-btn" id="slab12" onclick="setSlab(12)">
         <span class="slab-pct">12%</span>
-        <span class="slab-name">Reduced</span>
+
       </button>
       <button class="slab-btn" id="slab28" onclick="setSlab(28)">
         <span class="slab-pct">28%</span>
-        <span class="slab-name">Luxury</span>
+
       </button>
     </div>
-
+    <label for="customRate" style="display:block;margin:12px 0">Custom GST rate (%)
+      <input type="number" id="customRate" min="0" max="100" step="any" placeholder="Use invoice rate" style="width:100%;padding:12px;background:#171724;border:1px solid #76768d;border-radius:10px;color:white;font-size:16px">
+    </label>
+    <p role="status" id="rateError"></p>
     <!-- AMOUNT INPUT -->
     <div class="inp-wrap">
       <span class="inp-label" id="amountLabel">Enter Amount (Exclusive of GST)</span>
@@ -263,12 +266,18 @@ footer a:hover{color:var(--a1);}
 
 <!-- SEO CONTENT -->
 <div class="seo-wrap">
+  <section class="seo-block">
+    <h2>Check an inclusive price against the original invoice</h2>
+    <p>Select Remove GST, choose 18% and enter ₹1,180. The base should be ₹1,000 and the tax ₹180. For a transaction split equally between CGST and SGST, that is ₹90 each.</p>
+    <p>To double-check, switch to Add GST and enter ₹1,000 at the same rate. The total should return to ₹1,180. Do not add IGST on top of CGST and SGST.</p>
+    <p><a style="color:#bdbaff" href="/percentage-calculator.html">Check a percentage independently →</a></p>
+  </section>
 
   <div class="seo-block">
-    <h2>🧾 What is GST? Complete Guide to India's Tax System</h2>
+    <h2>How GST is split on an invoice</h2>
     <p>GST — Goods and Services Tax — is a comprehensive indirect tax levied on the supply of goods and services across India. It was introduced on 1 July 2017, replacing a complex web of over 17 different central and state taxes including VAT, service tax, excise duty, octroi and entry tax. GST is a destination-based tax, meaning it is collected at the point of consumption rather than the point of production, and it follows a dual structure where both the Central Government and State Governments levy tax simultaneously.</p>
     <p>The primary objective of GST was to create a unified national market by eliminating the cascading effect of multiple taxes (commonly known as "tax on tax") that significantly increased the cost of goods and services for end consumers. Before GST, a manufacturer would pay excise duty on production, a wholesaler would pay VAT on purchase and a retailer would pay additional taxes — all of which compounded and were passed on to the consumer. Under GST, the entire supply chain benefits from input tax credit, dramatically reducing this cascading effect.</p>
-    <p>India's GST structure follows a four-tier rate system: 5%, 12%, 18% and 28%, with some items attracting 0% (essential commodities like fresh fruits, vegetables and unbranded staples) and a special 3% rate for gold and precious stones. Additionally, luxury and sin goods in the 28% slab attract an additional Compensation Cess on top of the standard rate. Understanding which GST slab applies to your business transactions is essential for accurate billing, compliance and input tax credit claims.</p>
+
 
     <h3>Types of GST in India</h3>
     <p>India's GST framework consists of four types of tax that apply depending on whether a transaction is within a state or across state boundaries. Our Pro GST Calculator provides the complete breakdown for each type in every calculation:</p>
@@ -282,22 +291,9 @@ footer a:hover{color:var(--a1);}
   </div>
 
   <div class="seo-block">
-    <h2>📊 GST Rate Slabs — What Falls Under Each Category?</h2>
-    <div class="slab-info-grid">
-      <div class="si-card"><div class="si-pct" style="color:#43e97b;">5%</div><div class="si-title">Essential Goods</div><div class="si-items">Packaged food, tea, coffee, edible oil, sugar, domestic LPG, economy hotels, transport services, fertilizers</div></div>
-      <div class="si-card"><div class="si-pct" style="color:#00c9ff;">12%</div><div class="si-title">Standard Goods</div><div class="si-items">Processed food, computers, mobile phones under ₹12,000, ayurvedic medicines, frozen meat, butter, cheese</div></div>
-      <div class="si-card"><div class="si-pct" style="color:#f7971e;">18%</div><div class="si-title">Most Services</div><div class="si-items">IT services, telecom, financial services, restaurants, hotels above ₹7,500/night, AC restaurants, hair salons, most manufactured goods</div></div>
-      <div class="si-card"><div class="si-pct" style="color:#ff6584;">28%</div><div class="si-title">Luxury & Sin</div><div class="si-items">Luxury cars, motorcycles above 350cc, tobacco, pan masala, aerated drinks, 5-star hotels, casinos, lotteries</div></div>
-    </div>
-
-    <h3>Complete GST Rate Comparison Table</h3>
-    <div style="overflow-x:auto;max-width:100%" tabindex="0"><table class="gst-table">
-      <tr><th>GST Rate</th><th>CGST</th><th>SGST/UTGST</th><th>IGST</th><th>Category</th></tr>
-      <tr><td class="hl">5%</td><td>2.5%</td><td>2.5%</td><td>5%</td><td>Essential goods and services</td></tr>
-      <tr><td class="hl">12%</td><td>6%</td><td>6%</td><td>12%</td><td>Standard manufactured goods</td></tr>
-      <tr><td class="hl">18%</td><td>9%</td><td>9%</td><td>18%</td><td>Most services and goods</td></tr>
-      <tr><td class="hl">28%</td><td>14%</td><td>14%</td><td>28%</td><td>Luxury and sin goods</td></tr>
-    </table></div>
+    <h2>Which rate should I enter?</h2>
+    <p>Use the rate for your item and invoice date. Check the HSN or SAC classification against the applicable notification on the <a href="https://taxinformation.cbic.gov.in/">CBIC tax portal</a>. Presets are examples, not product classifications.</p>
+    <p>This calculator estimates GST on one amount. It does not calculate cess or determine exemptions. Rounding individual invoice lines can cause small differences.</p>
   </div>
 
   <div class="seo-block">
@@ -334,7 +330,7 @@ footer a:hover{color:var(--a1);}
   </div>
 
   <div class="seo-block">
-    <h2>❓ Frequently Asked Questions — 15 GST Expert Answers</h2>
+    <h2>Frequently asked questions about GST calculations</h2>
     <div class="faq-item">
       <div class="faq-q">What is the difference between GST exclusive and GST inclusive prices?</div>
       <div class="faq-a">A GST exclusive price (also called the base price or taxable value) is the price of goods or services before GST is added. This is the amount on which GST is calculated. A GST inclusive price is the final price that includes GST — this is what the consumer pays. For example, if a product has a base price of ₹1,000 and attracts 18% GST, the GST exclusive price is ₹1,000, the GST is ₹180 and the GST inclusive price is ₹1,180.</div>
@@ -352,48 +348,12 @@ footer a:hover{color:var(--a1);}
       <div class="faq-a">The Remove GST (reverse calculation) feature is used when you have a GST-inclusive amount and need to find the original base price and GST component. This is commonly needed when you receive an invoice showing the total amount paid and need to extract the taxable value for your books of accounts. For example, if you paid ₹1,180 for a product and need to claim input tax credit, you need to know the base value is ₹1,000 and GST is ₹180. Enter ₹1,180 in Remove GST mode to get this breakdown instantly.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Which GST slab applies to restaurants and food services?</div>
-      <div class="faq-a">The GST rate for restaurants depends on the type of establishment. Regular standalone restaurants (non-AC) attract 5% GST without input tax credit. AC restaurants attract 5% GST. Restaurants in hotels with room tariffs above ₹7,500 per night attract 18% GST. Outdoor catering services attract 18% GST. Food delivery services from apps like Swiggy and Zomato attract 5% GST on the food value. It is always advisable to check the latest GST circulars as rates for food services have been revised multiple times.</div>
+      <div class="faq-q">Why does subtracting 18% from ₹1,180 give the wrong base?</div>
+      <div class="faq-a">The tax percentage applies to the original base. Divide ₹1,180 by 1.18 to get ₹1,000. Subtracting 18% of the total would give ₹967.60 because it applies the rate to an amount that already includes tax.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">What GST rate applies to software and IT services?</div>
-      <div class="faq-a">Software and IT services in India generally attract 18% GST. This includes custom software development, IT consulting, cloud services (SaaS, PaaS, IaaS), website design and development, digital marketing services, data processing services and IT support. Packaged software sold on physical media was earlier treated differently but is now also taxed at 18% under GST. For export of IT services, GST is zero-rated (0%) under the export of services provisions, making India's IT export industry effectively GST-free.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What is the GST registration threshold in India?</div>
-      <div class="faq-a">As of the latest regulations, businesses with an annual turnover exceeding ₹40 lakh for goods (₹20 lakh for services) are required to register for GST. For special category states in North-East India, the threshold is ₹20 lakh for goods and ₹10 lakh for services. Businesses engaged in inter-state supply, e-commerce operators and those making taxable supplies on behalf of others must register regardless of turnover. Voluntary GST registration is also available for businesses below the threshold who want to claim input tax credits.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What is Input Tax Credit (ITC) under GST?</div>
-      <div class="faq-a">Input Tax Credit (ITC) is the mechanism that allows a GST-registered business to reduce its tax liability by the amount of GST already paid on purchases used in the course of business. For example, if a manufacturer pays ₹180 GST on raw materials and charges ₹270 GST on the finished product, they need to pay only ₹90 to the government (₹270 minus ₹180 ITC). ITC is a fundamental feature of GST that eliminates the cascading tax effect and significantly reduces the overall tax burden on businesses and consumers.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">How is GST calculated on MRP (Maximum Retail Price) products?</div>
-      <div class="faq-a">For products sold at MRP, the MRP is always GST-inclusive. The tax authorities require manufacturers to print the MRP inclusive of all taxes on the product packaging. To find the base price and GST component from an MRP, use the Remove GST calculation. Enter the MRP in our calculator with Remove GST mode selected and the applicable GST slab to instantly find the base price and the GST amount included in that MRP. This is useful for retailers and consumers who want to understand the actual tax component in the products they buy.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What GST applies to mobile phones and electronics?</div>
-      <div class="faq-a">Mobile phones attract 12% GST regardless of price. This was reduced from 18% in earlier GST revisions to make smartphones more affordable. Laptops and computers also attract 18% GST. Television sets attract 18% GST for screens up to 68cm (27 inches) and 28% for larger screens. Refrigerators, washing machines and air conditioners attract 18% GST. Accessories like chargers, cables and headphones generally attract 18% GST. Always verify with the latest GST rate schedule as electronics rates are subject to periodic revision.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What is the GST Compensation Cess and which products attract it?</div>
-      <div class="faq-a">The GST Compensation Cess is an additional levy charged over and above the 28% GST rate on certain luxury and demerit goods. It was introduced to compensate states for revenue losses during the GST transition period. Products attracting Compensation Cess include tobacco and tobacco products, pan masala, aerated drinks, coal, automobiles above certain engine capacity and luxury vehicles. The cess rates vary by product — for example, cigarettes can attract cess rates from 5% to over 290% depending on the type and length.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">How does GST apply to freelancers and self-employed professionals?</div>
-      <div class="faq-a">Freelancers and self-employed professionals in India providing taxable services must register for GST if their annual turnover exceeds ₹20 lakh (₹10 lakh in special category states). Most professional services — writing, design, photography, consulting, coaching, programming — attract 18% GST. Freelancers exporting services to foreign clients qualify for zero-rated supply under GST, making their exports effectively GST-free. Registered freelancers can also claim input tax credit on GST paid for business expenses like software subscriptions, equipment and internet services.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">What is the difference between SGST and UTGST?</div>
-      <div class="faq-a">SGST (State Goods and Services Tax) is levied by state governments on intra-state supplies within their territory. UTGST (Union Territory Goods and Services Tax) is the equivalent levy applied in Union Territories that do not have their own legislature — including Chandigarh, Dadra and Nagar Haveli, Daman and Diu, Lakshadweep and Andaman and Nicobar Islands. Delhi and Puducherry have their own legislatures and therefore use SGST. Both SGST and UTGST serve the same purpose and are charged at the same rate (half of the total GST rate) — the distinction is purely administrative.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">How often do GST rates change in India?</div>
-      <div class="faq-a">GST rates in India are decided by the GST Council, a constitutional body comprising the Union Finance Minister and state Finance Ministers. The Council meets periodically — typically every few months — and can recommend changes to GST rates, exemptions and procedural rules. Since GST was introduced in 2017, rates on several goods and services have been revised multiple times. While our calculator covers all standard GST slabs, we recommend verifying the current applicable rate from the official GSTN portal (gst.gov.in) or the latest GST rate schedule for specific goods or services, particularly for high-value transactions.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Can I use this GST calculator for my business invoices?</div>
-      <div class="faq-a">Yes, absolutely. Our Pro GST Calculator provides accurate GST calculations for all standard Indian GST slabs (5%, 12%, 18% and 28%) in both Add GST and Remove GST modes, with complete CGST, SGST and IGST breakdowns. The calculations follow the standard GST formulas as prescribed by the GSTN. You can use these results to verify invoices, prepare quotations and understand your tax liability. For official GST returns, invoice generation and compliance filings, please use GSTN-approved accounting software or consult a registered GST practitioner.</div>
+      <div class="faq-q">What if different items have different rates?</div>
+      <div class="faq-a">Group lines with the same rate and calculate each group separately. For example, ₹400 at 5% adds ₹20 and ₹600 at 18% adds ₹108. The total is ₹1,128 before any other charges. Use the rates applicable to your invoice.</div>
     </div>
   </div>
 
@@ -643,6 +603,8 @@ document.getElementById("togRemove").addEventListener("click", function() {
 
 // Slab
 function setSlab(rate) {
+  document.getElementById("customRate").value = "";
+  document.getElementById("rateError").textContent = "";
   currentSlab = rate;
   [5,12,18,28].forEach(function(r) {
     var el = document.getElementById("slab"+r);
@@ -653,12 +615,17 @@ function setSlab(rate) {
   calculate();
 }
 
-// Amount input
+document.getElementById("customRate").addEventListener("input", function(){
+  document.querySelectorAll(".slab-btn").forEach(function(b){ b.classList.remove("active"); });
+  currentSlab = this.validity.valid ? this.valueAsNumber : NaN;
+  document.getElementById("rateError").textContent = Number.isFinite(currentSlab) ? "" : "Choose a preset or enter a rate from 0 to 100.";
+  calculate();
+});
 document.getElementById("amountInp").addEventListener("input", calculate);
 
 function calculate() {
   var val = parseFloat(document.getElementById("amountInp").value);
-  if (isNaN(val) || val <= 0) {
+  if (!Number.isFinite(currentSlab) || !Number.isFinite(val) || val <= 0) {
     document.getElementById("resultGrid").classList.remove("show");
     document.getElementById("breakdown").classList.remove("show");
     document.getElementById("formulaBox").classList.remove("show");
@@ -702,10 +669,10 @@ function calculate() {
   var fbox = document.getElementById("formulaBox");
   if (currentMode === "add") {
     fbox.innerHTML = "<strong>Formula (Add GST):</strong> Total = Base × (1 + " + rate + "/100) &nbsp;|&nbsp; " +
-      fmt(base) + " × " + (1 + rate/100).toFixed(2) + " = <strong>" + fmt(total) + "</strong>";
+      fmt(base) + " × " + Number((1 + rate/100).toPrecision(12)) + " = <strong>" + fmt(total) + "</strong>";
   } else {
     fbox.innerHTML = "<strong>Formula (Remove GST):</strong> Base = Total ÷ (1 + " + rate + "/100) &nbsp;|&nbsp; " +
-      fmt(total) + " ÷ " + (1 + rate/100).toFixed(2) + " = <strong>" + fmt(base) + "</strong>";
+      fmt(total) + " ÷ " + Number((1 + rate/100).toPrecision(12)) + " = <strong>" + fmt(base) + "</strong>";
   }
 
   document.getElementById("resultGrid").classList.add("show");
@@ -716,6 +683,7 @@ function calculate() {
 // Reset
 document.getElementById("resetBtn").addEventListener("click", function() {
   document.getElementById("amountInp").value = "";
+  setSlab(18);
   document.getElementById("resultGrid").classList.remove("show");
   document.getElementById("breakdown").classList.remove("show");
   document.getElementById("formulaBox").classList.remove("show");

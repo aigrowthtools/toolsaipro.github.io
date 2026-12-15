@@ -11,9 +11,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free ID Card & Document Merger Online — Aadhar, PAN Card Merge | ToolsAI Pro</title>
+<title>ID Card Merger – Front and Back on One Page | ToolsAI Pro</title>
 <link rel="icon" type="image/png" href="1000425998.png">
-<meta name="description" content="Merge Aadhar card, PAN card, or any ID document front and back sides into a single image instantly. Free, secure, and browser-based tool. No signup required.">
+<meta name="description" content="Combine front and back photos of a voter ID or other card on one page. Use side-by-side or vertical layouts, preview an A4 sheet and save as JPG, PNG or WebP.">
 <meta name="keywords" content="ID card merger online, Aadhar card online merge, PAN card front and back join, ID document merger, free secure ID tool, merge ID card images, document merger free">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/id-card-merger.html">
@@ -237,7 +237,7 @@ footer a:hover{color:var(--a1);}
 <div class="page-hero">
   <div class="breadcrumb"><a href="index.html">Home</a> › ID Card Merger</div>
   <div class="tool-badge">🪪 Free Document Tool</div>
-  <h1>Free <span>ID Card & Document</span><br>Merger Online</h1>
+  <h1><span>ID Card Merger</span><br>Front and Back on One Page</h1>
   <p>Merge Aadhar card, PAN card or any ID document front and back into a single image — instantly, privately and completely free. No upload to any server.</p>
 </div>
 
@@ -347,6 +347,12 @@ footer a:hover{color:var(--a1);}
 
 <!-- SEO CONTENT -->
 <div class="seo-wrap">
+  <section class="seo-block">
+    <h2>Put both sides of a voter ID on one A4 page</h2>
+    <p>Crop each photo to the edges of the card and keep both sides upright. Choose Vertical for a portrait sheet, then A4 Sheet. Check all four corners of both sides in the preview before saving.</p>
+    <p>A4 mode creates a 2480 × 3508 pixel image. Choose A4 and Fit to page in print preview. This does not guarantee exact physical card dimensions. Only share a copy with an authorized recipient.</p>
+    <p><a style="color:#bdbaff" href="/how-to-merge-id-card-online.html">Compare layout and file format options →</a></p>
+  </section>
 
   <!-- HOW TO USE -->
   <div class="seo-block">
@@ -512,6 +518,7 @@ function loadImage(file, side, zone, preview, nameEl) {
       nameEl.textContent = file.name;
       nameEl.classList.add("show");
       zone.classList.add("has-img");
+      invalidatePreview();
       checkReady();
     };
     img.src = e.target.result;
@@ -528,7 +535,14 @@ function checkReady() {
 }
 
 /* ── GAP SLIDER ── */
+function invalidatePreview() {
+  document.getElementById("previewSection").style.display = "none";
+}
+["dirSelect","sizeSelect"].forEach(function(id){
+  document.getElementById(id).addEventListener("change", invalidatePreview);
+});
 function updateGap(v) {
+  invalidatePreview();
   document.getElementById("gapVal").textContent = v + " px";
 }
 
@@ -545,57 +559,24 @@ function mergeImages() {
   var fw = frontImg.naturalWidth,  fh = frontImg.naturalHeight;
   var bw = backImg.naturalWidth,   bh = backImg.naturalHeight;
 
-  /* ── Step 1: Build merged image on temp canvas ── */
-  var tmpCanvas = document.createElement("canvas");
-  var tmpCtx    = tmpCanvas.getContext("2d");
-
-  if (direction === "horizontal") {
-    tmpCanvas.width  = fw + gap + bw;
-    tmpCanvas.height = Math.max(fh, bh);
-    var frontY = Math.round((tmpCanvas.height - fh) / 2);
-    var backY  = Math.round((tmpCanvas.height - bh) / 2);
-    tmpCtx.drawImage(frontImg, 0, frontY, fw, fh);
-    tmpCtx.drawImage(backImg,  fw + gap, backY, bw, bh);
-  } else {
-    tmpCanvas.width  = Math.max(fw, bw);
-    tmpCanvas.height = fh + gap + bh;
-    var frontX = Math.round((tmpCanvas.width - fw) / 2);
-    var backX  = Math.round((tmpCanvas.width - bw) / 2);
-    tmpCtx.drawImage(frontImg, frontX, 0, fw, fh);
-    tmpCtx.drawImage(backImg,  backX,  fh + gap, bw, bh);
-  }
-
-  /* ── Step 2: Place on final canvas ── */
-  if (sizeMode === "a4") {
-    /* A4 at 300 DPI = 2480 × 3508 px */
-    var A4W = 2480, A4H = 3508, padding = 80;
-    canvas.width  = A4W;
-    canvas.height = A4H;
-
-    /* White background */
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, A4W, A4H);
-
-    /* Scale merged image to fit A4 width with padding */
-    var maxW   = A4W - padding * 2;
-    var scale  = Math.min(1, maxW / tmpCanvas.width);
-    var drawW  = Math.round(tmpCanvas.width  * scale);
-    var drawH  = Math.round(tmpCanvas.height * scale);
-    var drawX  = Math.round((A4W - drawW) / 2);
-    var drawY  = Math.round((A4H - drawH) / 2);
-
-    ctx.drawImage(tmpCanvas, drawX, drawY, drawW, drawH);
-    document.getElementById("canvasMeta").textContent =
-      A4W + " × " + A4H + " px  |  A4 Print Ready";
-  } else {
-    /* Auto-Fit */
-    canvas.width  = tmpCanvas.width;
-    canvas.height = tmpCanvas.height;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(tmpCanvas, 0, 0);
-    document.getElementById("canvasMeta").textContent =
-      canvas.width + " × " + canvas.height + " px";
-  }
+  // Draw both images directly to the final canvas to avoid an extra full-size bitmap.
+  var across = direction === "horizontal";
+  var width = across ? fw + gap + bw : Math.max(fw, bw);
+  var height = across ? Math.max(fh, bh) : fh + gap + bh;
+  var print = sizeMode === "a4";
+  canvas.width = print ? 2480 : width;
+  canvas.height = print ? 3508 : height;
+  var scale = print ? Math.min(1, (canvas.width - 160) / width, (canvas.height - 160) / height) : 1;
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.translate((canvas.width - width * scale) / 2, (canvas.height - height * scale) / 2);
+  ctx.scale(scale, scale);
+  ctx.drawImage(frontImg, across ? 0 : Math.round((width-fw)/2), across ? Math.round((height-fh)/2) : 0);
+  ctx.drawImage(backImg, across ? fw+gap : Math.round((width-bw)/2), across ? Math.round((height-bh)/2) : fh+gap);
+  ctx.restore();
+  document.getElementById("canvasMeta").textContent =
+    canvas.width + " × " + canvas.height + " px" + (print ? " | A4 • Choose Fit to page when printing" : "");
 
   canvas.style.display = "block";
 
