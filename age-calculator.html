@@ -784,22 +784,22 @@ function calculateAge(){
 
   if(dob >= target){ showToast("Date of Birth must be before the target date!"); return; }
 
-  /* ─ Exact years / months / days ─ */
-  var years  = target.getFullYear() - dob.getFullYear();
-  var months = target.getMonth()    - dob.getMonth();
-  var days   = target.getDate()     - dob.getDate();
-
-  if(days < 0){
-    months--;
-    var prevMonth = new Date(target.getFullYear(), target.getMonth(), 0);
-    days += prevMonth.getDate();
+  function calendarAge(dob,target) {
+  function day(date) {
+    return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
   }
-  if(months < 0){ years--; months += 12; }
-
-  /* ─ Total units ─ */
-  var msPerDay  = 86400000;
-  var totalMs   = target - dob;
-  var totalDays = Math.floor(totalMs / msPerDay);
+  function anniversary(n) {
+    var month = dob.getMonth() + n;
+    var last = new Date(dob.getFullYear(), month + 1, 0).getDate();
+    return new Date(dob.getFullYear(), month, Math.min(dob.getDate(), last));
+  }
+  var n = (target.getFullYear() - dob.getFullYear()) * 12 + target.getMonth() - dob.getMonth();
+  if (anniversary(n) > target) n--;
+  return [Math.floor(n / 12), n % 12, day(target) - day(anniversary(n)), day(target) - day(dob)];
+}
+  var age = calendarAge(dob, target);
+  var years = age[0], months = age[1], days = age[2], totalDays = age[3];
+  var msPerDay = 86400000;
   var totalWeeks  = Math.floor(totalDays / 7);
   var totalMonths = years * 12 + months;
   var totalHours  = totalDays * 24;
@@ -811,14 +811,18 @@ function calculateAge(){
   var dobDayFull = MONTHS_FULL[dob.getMonth()] + " " + dob.getDate() + ", " + dob.getFullYear();
 
   /* ─ Next birthday ─ */
-  var thisYearBday = new Date(target.getFullYear(), dob.getMonth(), dob.getDate());
+  function birthday(year) {
+    var last = new Date(year, dob.getMonth() + 1, 0).getDate();
+    return new Date(year, dob.getMonth(), Math.min(dob.getDate(), last));
+  }
+  var thisYearBday = birthday(target.getFullYear());
   var nextBday;
   if(thisYearBday <= target){
-    nextBday = new Date(target.getFullYear()+1, dob.getMonth(), dob.getDate());
+    nextBday = birthday(target.getFullYear()+1);
   } else {
     nextBday = thisYearBday;
   }
-  var daysToNext = Math.ceil((nextBday - target) / msPerDay);
+  var daysToNext = Math.round((nextBday - target) / msPerDay);
   var isBdayToday = (daysToNext === 0 || (thisYearBday.getTime() === target.getTime()));
 
   /* ─ Year progress ─ */
@@ -853,7 +857,7 @@ function calculateAge(){
   document.getElementById("infoDayFull").textContent = dobDayFull;
 
   document.getElementById("infoBdayThis").textContent =
-    MONTHS_FULL[dob.getMonth()].slice(0,3) + " " + dob.getDate() + ", " + nextBday.getFullYear();
+    MONTHS_FULL[dob.getMonth()].slice(0,3) + " " + nextBday.getDate() + ", " + nextBday.getFullYear();
   document.getElementById("infoBdaySub").textContent =
     isBdayToday ? "🎉 Today is your birthday!" : "Next birthday";
 
@@ -869,7 +873,7 @@ function calculateAge(){
   } else {
     document.getElementById("bdayCountdown").textContent = daysToNext + " days remaining";
     document.getElementById("bdaySub2").textContent =
-      "Your next birthday: " + MONTHS_FULL[dob.getMonth()] + " " + dob.getDate() + ", " + nextBday.getFullYear();
+      "Your next birthday: " + MONTHS_FULL[dob.getMonth()] + " " + nextBday.getDate() + ", " + nextBday.getFullYear();
   }
 
   document.getElementById("yearPct").textContent = yearPct + "%";
