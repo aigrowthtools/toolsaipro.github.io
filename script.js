@@ -254,17 +254,57 @@
     if (typeof TOOLS_DATA === "undefined") return;
     var tools = TOOLS_DATA.filter(function(t){ return t.status === "active"; });
     
-    if (PAGE === "home") {
+    if (PAGE === "home" || PAGE === "hub") {
       var grid = document.getElementById("toolsGrid");
-      if (grid) grid.innerHTML = tools.map(homeCard).join("");
-      var cnt = document.getElementById("toolCount");
-      if (cnt) cnt.textContent = tools.length + " tools";
-    }
-    if (PAGE === "hub") {
-      var grid = document.getElementById("toolsGrid");
-      if (grid) grid.innerHTML = tools.map(hubCard).join("");
-      var cnt = document.getElementById("toolCount");
-      if (cnt) cnt.textContent = tools.length + " tools";
+      if (!grid) return;
+      var input = document.querySelector("#searchInp, #searchBar");
+      var count = document.getElementById("toolCount");
+      var empty = document.getElementById("noResults");
+      var query = document.getElementById("searchQuery");
+      var buttons = document.querySelectorAll("[data-category]");
+      var category = "all";
+      document.querySelectorAll("[data-total]").forEach(function(el) {
+        el.textContent = tools.length;
+      });
+
+      function render() {
+        var term = input ? input.value.trim() : "";
+        var words = term.toLowerCase().split(/\s+/);
+        var results = tools.filter(function(tool) {
+          var text = (tool.title + " " + tool.desc).toLowerCase();
+          return (category === "all" || tool.cat === category) &&
+            words.every(function(word) { return text.includes(word); });
+        });
+        grid.innerHTML = results.map(PAGE === "home" ? homeCard : hubCard).join("");
+        if (count) count.textContent = results.length + (results.length === 1 ? " tool" : " tools");
+        if (query) query.textContent = term;
+        if (empty) empty.style.display = results.length ? "none" : "block";
+      }
+
+      buttons.forEach(function(button) {
+        button.setAttribute("aria-pressed", button.dataset.category === category);
+        button.addEventListener("click", function() {
+          category = button.dataset.category;
+          buttons.forEach(function(item) {
+            item.classList.toggle("active", item === button);
+            item.setAttribute("aria-pressed", item === button);
+          });
+          render();
+        });
+      });
+      if (input) {
+        function submitSearch() {
+          render();
+          (count || grid).scrollIntoView({block: "center"});
+        }
+        input.addEventListener("input", render);
+        input.addEventListener("keydown", function(event) {
+          if (event.key === "Enter" && !event.isComposing) submitSearch();
+        });
+        var search = document.querySelector(".search-btn, button.search-icon");
+        if (search) search.addEventListener("click", submitSearch);
+      }
+      render();
     }
     if (PAGE === "tool") {
       var oftGrid = document.getElementById("oftGrid");
