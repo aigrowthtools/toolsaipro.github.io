@@ -5,7 +5,7 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HJVC95H1FK');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Photo Collage Maker Online | ToolsAI Pro</title>
+  <title>Free Online Photo Collage Maker – A4 & Custom Grids | ToolsAI Pro</title>
   <link rel="icon" type="image/png" href="1000425998.png">
   <meta name="description" content="Create stunning photo collages online for free. Choose from 12+ layouts, all sizes (A4, 4x6, 16:9), portrait/landscape mode, customize colors and borders.">
   <meta name="keywords" content="photo collage maker online, free collage maker, image collage tool, picture collage online, collage creator free, ToolsAI Pro">
@@ -313,6 +313,7 @@
     <div class="faq-item"><div class="faq-q">Is this collage maker completely free?</div><div class="faq-a">Yes — 100% free with no restrictions. No account, no watermarks, no daily limits and no hidden charges. All layouts, all quality levels and all download formats are available to everyone permanently.</div></div>
     <div class="faq-item"><div class="faq-q">Are my photos uploaded to a server?</div><div class="faq-a">Never. All processing happens locally in your browser using the HTML5 Canvas API. Your photos are read into browser memory and combined on a canvas element — zero network activity occurs. Your personal photos never leave your device.</div></div>
     <div class="faq-item"><div class="faq-q">What image formats can I upload?</div><div class="faq-a">You can upload JPG, PNG, WebP and most standard image formats. Your browser's native Image API handles decoding, so virtually all common formats are supported including photos taken directly from your phone camera.</div></div>
+    <div class="faq-item"><div class="faq-q">How do I print a collage on one A4 sheet?</div><div class="faq-a">Choose A4 and portrait for a 1748 × 2480 pixel image, or landscape for the reverse. Leave a margin with the padding slider. Render the grid, check the edges of each photo, then download. Choose A4 and Fit to page in the print dialog. Check the preview shows one sheet.</div></div>
     <div class="faq-item"><div class="faq-q">Can I make A4 or Landscape collages?</div><div class="faq-a">Absolutely. Select your preferred format (like A4, 4x6, or 16:9) from the Size & Format dropdown, and then toggle between Portrait (vertical) or Landscape (horizontal) orientation to match your needs perfectly.</div></div>
     <div class="faq-item"><div class="faq-q">Can I use this on my phone?</div><div class="faq-a">Yes. The tool is fully mobile-responsive and works on Android and iOS in Chrome and Safari. Upload photos from your gallery, create the collage and download directly to your device — no app installation needed.</div></div>
   </div>
@@ -396,10 +397,21 @@ function selectLayout(idx, btn){
   buildSlots(LAYOUTS[idx].slots);
 }
 
+function clearOutput(){
+  var canvas=document.getElementById('collageCanvas');
+  canvas.style.display='none';
+  canvas.width=1;
+  document.getElementById('canvasEmpty').style.display='flex';
+  document.getElementById('canvasMeta').textContent='Render the grid to download';
+}
+['gapSlider','radSlider','padSlider','customBg'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',clearOutput);
+});
 function buildSlots(n){
+  clearOutput();
   images = new Array(n).fill(null);
   var g = document.getElementById('slotsGrid');
-  var cols = n<=2?'1fr 1fr': n===1?'1fr': n<=3?'1fr 1fr 1fr':'1fr 1fr';
+  var cols = n===1?'1fr': n===2?'1fr 1fr': n<=3?'1fr 1fr 1fr':'1fr 1fr';
   g.style.gridTemplateColumns = cols;
   g.innerHTML = '';
   for(var i=0;i<n;i++){
@@ -415,10 +427,19 @@ function buildSlots(n){
       
       document.getElementById('sinp'+idx).addEventListener('change',function(){
         var f=this.files[0]; if(!f) return;
+        var input=this;
+        var token=input.token={};
+        input.value='';
+        removeSlotImage(idx);
+        function current(){return input.isConnected && input.token===token;}
+        function failed(){if(current())showToast('Cannot read photo '+(idx+1)+'. Try a JPG or PNG.');}
         var r=new FileReader();
+        r.onerror=failed;
         r.onload=function(e){
           var img=new Image();
+          img.onerror=failed;
           img.onload=function(){
+            if(!current())return;
             images[idx]=img;
             document.getElementById('simg'+idx).src=e.target.result;
             document.getElementById('slot'+idx).classList.add('filled');
@@ -448,8 +469,13 @@ function buildSlots(n){
 
 function removeSlot(idx,e){
   e.stopPropagation();
+  document.getElementById('sinp'+idx).token=null;
+  removeSlotImage(idx);
+}
+function removeSlotImage(idx){
+  clearOutput();
   images[idx]=null;
-  document.getElementById('simg'+idx).src='';
+  document.getElementById('simg'+idx).removeAttribute('src');
   document.getElementById('slot'+idx).classList.remove('filled');
   document.getElementById('sinp'+idx).value='';
 }
@@ -468,6 +494,7 @@ function setOrientation(ori, btn) {
 }
 
 function setBg(el,color){
+  clearOutput();
   bgColor=color;
   document.querySelectorAll('.color-swatch').forEach(function(s){s.classList.remove('active');});
   el.classList.add('active');
@@ -658,7 +685,7 @@ function makeCollage(){
 /* ═══ DOWNLOAD & UTILS ═══ */
 function downloadCollage(fmt){
   var canvas=document.getElementById('collageCanvas');
-  if(canvas.style.display==='none'){showToast('Create a collage first!');return;}
+  if(canvas.style.display!=='block'){showToast('Create a collage first!');return;}
   var mime=fmt==='png'?'image/png':'image/jpeg';
   var q=fmt==='png'?undefined:imgQuality;
   var url=canvas.toDataURL(mime,q);
@@ -676,7 +703,7 @@ function resetAll(){
   document.getElementById('scaleSlider').value=100;
   updateScaling(100);
   buildSlots(LAYOUTS[currentLayout].slots);
-  showToast('All settings reset.');
+  showToast('Photos cleared.');
 }
 
 function showToast(msg){
