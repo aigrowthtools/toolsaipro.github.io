@@ -437,12 +437,28 @@ uploadZone.addEventListener('drop',function(e){
   else showToast('Please upload a valid image file.');
 });
 
+var imageVersion=0;
+function discardResize(){
+  outputDataUrl=null;
+  document.getElementById('dlBtn').disabled=true;
+  document.getElementById('outputImg').style.display='none';
+  document.getElementById('prevEmpty').style.display='block';
+  document.getElementById('outMeta').classList.remove('show');
+  document.getElementById('compareRow').classList.remove('show');
+}
+document.getElementById('qualSlider').addEventListener('input',discardResize);
 function loadImg(file){
+  clearImg(true);
+  var job=imageVersion;
+  function failed(){if(job===imageVersion)showToast('Cannot read image. Try a valid JPG or PNG.');}
   origFile=file;
   var reader=new FileReader();
+  reader.onerror=failed;
   reader.onload=function(e){
     var img=new Image();
+    img.onerror=failed;
     img.onload=function(){
+      if(job!==imageVersion)return;
       origImg=img;
       origAspect=img.naturalWidth/img.naturalHeight;
       /* Update UI */
@@ -472,7 +488,8 @@ function loadImg(file){
   reader.readAsDataURL(file);
 }
 
-function clearImg(){
+function clearImg(silent){
+  imageVersion++;
   origImg=null;origFile=null;outputDataUrl=null;
   fileInp.value='';
   document.getElementById('imgInfo').classList.remove('show');
@@ -486,11 +503,12 @@ function clearImg(){
   document.getElementById('outMeta').classList.remove('show');
   document.getElementById('compareRow').classList.remove('show');
   document.getElementById('prevMeta').textContent='Upload an image to start';
-  showToast('Image removed.');
+  if(!silent)showToast('Image removed.');
 }
 
 /* ═══ PRESETS ═══ */
 function setPreset(w,h,btn){
+  discardResize();
   document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});
   if(btn) btn.classList.add('active');
   document.getElementById('wInp').value=w;
@@ -505,6 +523,7 @@ function toggleLock(){
 }
 
 function onSizeChange(changed){
+  discardResize();
   if(!lockAspect||!origImg) return;
   var w=parseInt(document.getElementById('wInp').value)||1;
   var h=parseInt(document.getElementById('hInp').value)||1;
@@ -517,6 +536,7 @@ function onSizeChange(changed){
 
 /* ═══ MODE ═══ */
 function setMode(mode,btn){
+  discardResize();
   resizeMode=mode;
   document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
@@ -525,6 +545,7 @@ function setMode(mode,btn){
 
 /* ═══ BACKGROUND ═══ */
 function setBg(color,el){
+  discardResize();
   bgColor=color;
   if(el){
     document.querySelectorAll('.bg-swatch').forEach(function(s){s.classList.remove('active');});
@@ -534,6 +555,7 @@ function setBg(color,el){
 
 /* ═══ FORMAT ═══ */
 function setFmt(fmt,btn){
+  discardResize();
   outputFmt=fmt;
   document.querySelectorAll('.fmt-btn').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
@@ -544,7 +566,12 @@ function setFmt(fmt,btn){
 /* ═══ DO RESIZE ═══ */
 function doResize(){
   if(!origImg){showToast('Please upload an image first!');return;}
-  var tw=parseInt(document.getElementById('wInp').value)||800;
+  discardResize();
+  if(!['wInp','hInp'].every(function(id){
+    var n=document.getElementById(id).valueAsNumber;
+    return Number.isInteger(n)&&n>=1&&n<=8000;
+  })){showToast('Enter whole dimensions from 1 to 8000 pixels.');return;}
+  var tw=document.getElementById('wInp').valueAsNumber;
   var th=parseInt(document.getElementById('hInp').value)||800;
   var qual=parseInt(document.getElementById('qualSlider').value)/100;
   var canvas=document.getElementById('offCanvas');
@@ -576,6 +603,7 @@ function doResize(){
   }
   var mime=outputFmt==='png'?'image/png':outputFmt==='webp'?'image/webp':'image/jpeg';
   var dataUrl=canvas.toDataURL(mime,qual);
+  if(dataUrl==='data:,'){showToast('Try smaller dimensions.');return;}
   outputDataUrl=dataUrl;
   /* Show output */
   var outImg=document.getElementById('outputImg');

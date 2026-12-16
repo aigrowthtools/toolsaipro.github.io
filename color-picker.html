@@ -196,7 +196,7 @@ footer a:hover{color:var(--a1);}
 
         <div class="hex-input-wrap">
           <span class="hex-prefix">#</span>
-          <input class="hex-input" id="hexInput" value="6C63FF" maxlength="6" placeholder="6C63FF">
+          <input class="hex-input" id="hexInput" value="6C63FF" maxlength="7" aria-label="HEX code" placeholder="6C63FF">
         </div>
 
         <div class="palette-section">
@@ -263,6 +263,7 @@ footer a:hover{color:var(--a1);}
 <div class="seo-wrap">
   <section class="seo-block">
     <h2>Check whether a text color is readable</h2>
+    <p>Paste #09F and press Enter to expand it to #0099FF. That blue gives about 3.0:1 against white and 7.0:1 against black. Choose black for normal-size text on this blue to meet the 4.5:1 WCAG AA threshold.</p>
     <p>Try white text (#FFFFFF) on #777777. The contrast ratio is about 4.48 to 1, just below the WCAG AA minimum of 4.5 to 1 for normal text. Changing the background to #767676 gives about 4.54 to 1.</p>
     <p>Check the actual foreground and background together, including hover states. For a photo or gradient, test the lowest-contrast part behind the letters. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Read the WCAG contrast guidance</a>.</p>
     <p><a style="color:#bdbaff" href="/webp-to-jpg.html">Convert an image for your design →</a></p>
@@ -656,7 +657,8 @@ function getContrast(hex) {
 // Update all displays
 function updateAll(hex) {
   hex=hex.toLowerCase().replace("#","");
-  if (hex.length!==6) return;
+  if (!/^[0-9a-f]{6}$/.test(hex)) return;
+  document.getElementById("hexInput").setCustomValidity("");
   currentHex=hex;
 
   var rgb=hexToRgb(hex);
@@ -785,10 +787,19 @@ document.getElementById("mainColorInput").addEventListener("input",function() {
 });
 
 // Hex text input
-document.getElementById("hexInput").addEventListener("input",function() {
-  var val=this.value.replace("#","");
-  if (val.length===6) updateAll(val);
-});
+var hexField=document.getElementById("hexInput");
+function readHex(commit){
+  var val=hexField.value.trim().replace(/^#/,"");
+  if(commit && /^[a-f0-9]{3}$/i.test(val)) val=val.split("").map(c=>c+c).join("");
+  if(/^[a-f0-9]{6}$/i.test(val)) updateAll(val);
+  else if(commit){
+    updateAll(currentHex);
+    showToast("Use 3 or 6 HEX digits, for example #09F or #0099FF.");
+  }
+}
+hexField.addEventListener("input",()=>readHex(false));
+hexField.addEventListener("change",()=>readHex(true));
+hexField.addEventListener("keydown",e=>{if(e.key==="Enter")readHex(true);});
 
 // Preview click = copy hex
 document.getElementById("colorPreviewLarge").addEventListener("click",function() {

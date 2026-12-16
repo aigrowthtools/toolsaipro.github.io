@@ -488,9 +488,23 @@ uploadZone.addEventListener("drop", function(e){
   else showToast("Please upload a valid PDF file.");
 });
 
+var revision=0, loadId=0;
+["scaleSelect","qualitySelect"].forEach(function(id){
+  document.getElementById(id).addEventListener("change",function(){
+    revision++;
+    convertedImgs=[];
+    document.getElementById("resultSection").classList.remove("show");
+    document.getElementById("progWrap").classList.remove("show");
+    document.getElementById("convertBtn").disabled=!pdfFileBytes;
+  });
+});
 function loadFile(file){
+  removeFile(true);
+  var ticket=loadId;
   var reader = new FileReader();
+  reader.onerror=function(){if(ticket===loadId)showToast("Cannot read this file.");};
   reader.onload = function(e){
+    if(ticket!==loadId)return;
     pdfFileBytes = new Uint8Array(e.target.result);
     pdfFileName  = file.name.replace(/\.pdf$/i, "");
 
@@ -509,7 +523,8 @@ function loadFile(file){
   reader.readAsArrayBuffer(file);
 }
 
-function removeFile(){
+function removeFile(silent){
+  revision++; loadId++;
   pdfFileBytes = null; pdfFileName = "document"; convertedImgs = [];
   fileInput.value = "";
   document.getElementById("fileInfo").classList.remove("show");
@@ -520,7 +535,7 @@ function removeFile(){
   document.getElementById("convertBtn").disabled = true;
   document.getElementById("resultSection").classList.remove("show");
   document.getElementById("progWrap").classList.remove("show");
-  showToast("File removed.");
+  if(!silent)showToast("File removed.");
 }
 
 /* ═══════════════════════════
@@ -533,20 +548,22 @@ function startConvert(){
   document.getElementById("progWrap").classList.add("show");
   convertedImgs = [];
   setProg(5, "Loading PDF with pdf.js...");
-  setTimeout(runConvert, 60);
+  var job=++revision;
+  setTimeout(()=>{if(job===revision)runConvert(job);},60);
 }
 
-async function runConvert(){
+async function runConvert(job){
   var quality = parseFloat(document.getElementById("qualitySelect").value);
   var scale   = parseFloat(document.getElementById("scaleSelect").value);
 
   try {
     /* Load with pdf.js */
-    var loadTask = pdfjsLib.getDocument({ data: new Uint8Array(pdfFileBytes) });
+    var loadTask = pdfjsLib.getDocument({ isEvalSupported:false, data: new Uint8Array(pdfFileBytes) });
     var pdfDoc   = await loadTask.promise;
     var numPages = pdfDoc.numPages;
 
     for(var i = 1; i <= numPages; i++){
+      if(job!==revision)return;
       var pct = 5 + Math.round(((i - 1) / numPages) * 90);
       setProg(pct, "Converting page " + i + " of " + numPages + "...");
 
@@ -566,6 +583,7 @@ async function runConvert(){
       await page.render({ canvasContext: ctx, viewport: viewport }).promise;
 
       var dataUrl  = canvas.toDataURL("image/jpeg", quality);
+      if(job!==revision)return;
       var pageName = pdfFileName + "_page_" + String(i).padStart(3,"0") + ".jpg";
       convertedImgs.push({ dataUrl: dataUrl, pageName: pageName });
 
@@ -575,6 +593,7 @@ async function runConvert(){
 
     setProg(100, "Done!");
     setTimeout(function(){
+      if(job!==revision)return;
       document.getElementById("progWrap").classList.remove("show");
       renderResults(numPages);
       document.getElementById("convertBtn").disabled = false;
@@ -582,11 +601,14 @@ async function runConvert(){
     }, 400);
 
   } catch(err){
+    if(job!==revision)return;
     document.getElementById("progWrap").classList.remove("show");
     document.getElementById("convertBtn").disabled = false;
     console.error("Conversion error:", err);
     alert("⚠️ Conversion failed: " + err.message +
           "\n\nThis PDF may be password-protected or damaged. Please try a different file.");
+  } finally {
+    if(loadTask) await loadTask.destroy();
   }
 }
 
@@ -657,6 +679,7 @@ function downloadAllZip(){
    RESET
 ═══════════════════════════ */
 function resetTool(){
+  revision++; loadId++;
   pdfFileBytes = null; convertedImgs = []; pdfFileName = "document";
   fileInput.value = "";
   document.getElementById("fileInfo").classList.remove("show");
