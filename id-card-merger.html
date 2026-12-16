@@ -488,6 +488,7 @@ function setupUpload(inputId, zoneId, previewId, nameId, side) {
     var file = input.files[0];
     if (!file) return;
     loadImage(file, side, zone, preview, nameEl);
+    input.value="";
   });
 
   /* Drag & drop */
@@ -506,11 +507,27 @@ function setupUpload(inputId, zoneId, previewId, nameId, side) {
   });
 }
 
+var imageJobs = {front:0,back:0};
 function loadImage(file, side, zone, preview, nameEl) {
+  var job = ++imageJobs[side];
+  if(side==="front") frontImg=null;
+  else backImg=null;
+  invalidatePreview();
+  document.getElementById("mergeBtn").disabled=true;
+  preview.removeAttribute("src");
+  preview.classList.remove("show");
+  nameEl.classList.remove("show");
+  zone.classList.remove("has-img");
+  function failed(){
+    if(job===imageJobs[side])showToast("Cannot read "+side+" image. Try a JPG or PNG.");
+  }
   var reader = new FileReader();
+  reader.onerror=failed;
   reader.onload = function (e) {
     var img = new Image();
+    img.onerror=failed;
     img.onload = function () {
+      if(job!==imageJobs[side])return;
       if (side === "front") { frontImg = img; }
       else                  { backImg  = img; }
       preview.src = e.target.result;
@@ -612,6 +629,7 @@ function downloadMerged() {
 
 /* ── RESET ── */
 function resetTool() {
+  imageJobs.front++; imageJobs.back++;
   frontImg = null; backImg = null;
 
   ["frontInput","backInput"].forEach(function (id) {
