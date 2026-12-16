@@ -11,7 +11,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube Thumbnail Downloader | ToolsAI Pro</title>
+<title>YouTube Thumbnail Downloader – Check HD Sizes &amp; Save JPG | ToolsAI Pro</title>
 <link rel="icon" type="image/png" href="1000425998.png">
 <meta name="description" content="Paste a YouTube video or Shorts link to compare available thumbnail sizes in pixels. Preview and save a JPG for videos you own or have permission to use.">
 
@@ -229,7 +229,7 @@ footer a:hover{color:var(--a1);}
 <div class="page-hero">
   <div class="breadcrumb"><a href="index.html">Home</a> › YouTube Thumbnail Downloader</div>
   <div class="tool-badge">▶️ Free YouTube Tool</div>
-  <h1>YouTube <span>Thumbnail Downloader</span><br>Online Free</h1>
+  <h1>YouTube <span>Thumbnail Downloader</span><br>Check HD sizes and save JPG</h1>
   <p>Paste a YouTube or Shorts link to check the actual thumbnail sizes before saving a JPG.</p>
 </div>
 
@@ -265,6 +265,7 @@ footer a:hover{color:var(--a1);}
     </div>
 
     <span class="quality-label">Select Quality — Then Download</span>
+    <p role="status" id="sizeAdvice" style="color:#c9c8de;font-size:14px;line-height:1.6;margin:10px 0"></p>
     <div class="quality-grid" id="qualityGrid">
       <!-- Populated by JS -->
     </div>
@@ -295,11 +296,11 @@ footer a:hover{color:var(--a1);}
 
   <div class="seo-block">
     <h2>Which thumbnail should you save?</h2>
-    <p>A YouTube thumbnail is the first thing a viewer sees before deciding whether to click on a video. According to YouTube's own data, <strong>90% of top-performing videos use a custom thumbnail</strong>. This tiny image drives CTR (Click-Through Rate) — and CTR is one of the most important ranking signals in YouTube's algorithm. The higher your CTR, the more YouTube promotes your video.</p>
+    <p>If you need an HD JPG, start with the measured dimensions. A filename such as maxresdefault does not tell you the actual width. If the largest preview is 640 × 480, look for your original artwork before enlarging the download.</p>
     <p>Check the dimensions below the preview. A 16:9 image such as 1280 × 720 fits a widescreen layout. A 4:3 image such as 480 × 360 may have black bars. Crop a copy instead of stretching the original.</p>
 
     <div class="highlight-box">
-      <p>💡 <strong>Pro Tip:</strong> Top YouTubers study competitor thumbnails regularly to understand what visual styles, colours and text placement drive the most clicks in their niche. Our tool makes this research instant and free.</p>
+      <p><strong>Crop example</strong> — To fit 480 × 360 into a 16:9 frame at the same width, the height must be 270. A centred crop removes 45 pixels at the top and 45 at the bottom. Check that this leaves your title and logo visible.</p>
     </div>
   </div>
 
@@ -385,7 +386,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="faq-item">
       <div class="faq-q">Can I download thumbnails of private or unlisted videos?</div>
-      <div class="faq-a">No. This tool can only access thumbnails of publicly available YouTube videos. Private video thumbnails are restricted on YouTube's servers and cannot be accessed by any third-party tool. Unlisted videos — as long as you have the URL — do work, since unlisted does not mean private.</div>
+      <div class="faq-a">Use a public video you own or have permission to use. The tool has no private account access. A preview may still be reachable for an unlisted link, so avoid entering sensitive video IDs.</div>
     </div>
 
     <div class="faq-item">
@@ -417,7 +418,7 @@ footer a:hover{color:var(--a1);}
 </div>
 
 <footer>
-  <strong>ToolsAI Pro</strong> — Free Online Tools | No Signup | 100% Browser Based<br><br>
+  <strong>ToolsAI Pro</strong> — Free Online Tools | No Signup<br><br>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="tools-hub.html">Tools Hub</a>
@@ -465,7 +466,7 @@ function measureThumbnail(vid, key, label){
       clearTimeout(timer);
       // YouTube can return a 120px placeholder for a missing version.
       resolve(img.naturalWidth <= 120 ? null : {
-        key:key, label:label, area:img.naturalWidth*img.naturalHeight,
+        key:key, label:label, width:img.naturalWidth, height:img.naturalHeight, area:img.naturalWidth*img.naturalHeight,
         size:img.naturalWidth+"×"+img.naturalHeight
       });
     };
@@ -502,6 +503,7 @@ function renderPreview(vid, initQuality){
   document.getElementById("videoIdText").textContent = vid;
 
   /* Build quality grid */
+  explainSize(initQuality);
   var grid = document.getElementById("qualityGrid");
   grid.innerHTML = QUALITIES.map(function(q){
     var isSel = (q.key === initQuality);
@@ -524,7 +526,16 @@ function renderPreview(vid, initQuality){
 }
 
 /* ── SELECT QUALITY ── */
+function explainSize(key){
+  var q=QUALITIES.find(item=>item.key===key);
+  var hd=q.width>=1280 && q.height>=720;
+  var fits=q.width*9===q.height*16;
+  document.getElementById("sizeAdvice").textContent=q.size+" px • "+
+    (hd?"Meets the 1280 × 720 pixel minimum. ":"Below 1280 × 720. Enlarging adds no detail. ")+
+    (fits?"Fits a 16:9 frame.":"Check the crop before using a 16:9 frame.");
+}
 function selectQuality(key){
+  explainSize(key);
   selectedQuality = key;
   QUALITIES.forEach(function(q){
     var el = document.getElementById("qbtn-"+q.key);
