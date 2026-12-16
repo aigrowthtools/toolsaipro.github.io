@@ -352,7 +352,7 @@ footer strong{color:var(--a1);}footer a{color:var(--mu);text-decoration:none;mar
       <div class="om-card"><div class="om-label">Width</div><div class="om-val om-c1" id="omW">—</div></div>
       <div class="om-card"><div class="om-label">Height</div><div class="om-val om-c2" id="omH">—</div></div>
       <div class="om-card"><div class="om-label">File Size</div><div class="om-val om-c3" id="omSize">—</div></div>
-      <div class="om-card"><div class="om-label">Reduction</div><div class="om-val om-c4" id="omSaved">—</div></div>
+      <div class="om-card"><div class="om-label">Size change</div><div class="om-val om-c4" id="omSaved">—</div></div>
     </div>
 
     <!-- DOWNLOAD -->
@@ -365,6 +365,7 @@ footer strong{color:var(--a1);}footer a{color:var(--mu);text-decoration:none;mar
 <!-- SEO CONTENT -->
 <div class="seo-wrap">
   <div class="seo-block">
+    <p><a style="color:#c4beff" href="/resize-passport-photo-for-online-forms.html">Worked example — Resize a passport photo for an online form →</a></p>
     <h2>📐 Standard Image Sizes — Quick Reference</h2>
     <p>Different platforms require different image dimensions. Here is a complete reference for the most common image sizes used across social media, professional and government platforms in India:</p>
     <table class="size-table">
@@ -615,13 +616,13 @@ function doResize(){
   document.getElementById('compareRow').classList.add('show');
   /* Meta */
   var b64=dataUrl.split(',')[1];
-  var bytes=Math.round(b64.length*3/4);
+  var bytes=atob(b64).length;
   var origBytes=origFile?origFile.size:0;
   var saved=origBytes>0?Math.round((1-bytes/origBytes)*100):0;
   document.getElementById('omW').textContent=tw+'px';
   document.getElementById('omH').textContent=th+'px';
   document.getElementById('omSize').textContent=fmtSize(bytes);
-  document.getElementById('omSaved').textContent=(saved>0?'-':'')+Math.abs(saved)+'%';
+  document.getElementById('omSaved').textContent=(saved>0?'-':saved<0?'+':'')+Math.abs(saved)+'%';
   document.getElementById('outMeta').classList.add('show');
   document.getElementById('prevMeta').textContent='Resized: '+tw+'×'+th+' · '+fmtSize(bytes);
   document.getElementById('dlBtn').disabled=false;
