@@ -342,21 +342,7 @@ footer a:hover{color:var(--a1);}
       </div>
     </div>
 
-    <!-- AGE + GENDER (optional, for context) -->
-    <div class="input-grid" style="margin-top:0;">
-      <div class="input-group">
-        <label class="input-label">Age <span>(optional)</span></label>
-        <input type="number" class="num-input" id="ageInput" placeholder="e.g. 25" min="2" max="120">
-      </div>
-      <div class="input-group">
-        <label class="input-label">Gender <span>(optional)</span></label>
-        <div class="unit-toggle" style="margin:0;width:100%;">
-          <button class="ut-btn active" id="btnMale"   onclick="setGender('male')"  style="flex:1;">♂ Male</button>
-          <button class="ut-btn"        id="btnFemale" onclick="setGender('female')" style="flex:1;">♀ Female</button>
-        </div>
-      </div>
-    </div>
-
+    <p style="margin-top:16px">For adults aged 20 and older. BMI is a screening measure. For younger people, use age-specific guidance. <a href="https://www.cdc.gov/bmi/adult-calculator/index.html">CDC adult BMI guidance</a></p>
     <button class="btn-calc" style="margin-top:18px;" onclick="calculateBMI()">⚡ Calculate BMI Now</button>
 
     <!-- ══════════ RESULTS ══════════ -->
@@ -506,7 +492,7 @@ footer a:hover{color:var(--a1);}
 
   <div class="seo-block">
     <h2>📊 BMI Categories — Complete Reference Table</h2>
-    <p>The World Health Organization (WHO) defines the following official BMI categories for adults aged 18 and above:</p>
+    <p>This calculator uses these BMI categories for adults aged 20 and older.</p>
     <div style="overflow-x:auto;max-width:100%" tabindex="0"><table class="compare-table">
       <tr><th>BMI Range</th><th>Category</th><th>Health Risk</th><th>Action</th></tr>
       <tr><td class="mono">&lt; 18.5</td><td class="good">Underweight</td><td>Malnutrition, anaemia, weak immunity</td><td>Increase calorie intake, consult doctor</td></tr>
@@ -602,7 +588,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="faq-item">
       <div class="faq-q">Is BMI applicable to children?</div>
-      <div class="faq-a">Standard adult BMI categories do not apply to children. For individuals under 18, age- and sex-specific BMI percentile charts are used instead. A child's BMI is compared to other children of the same age and sex, and results are expressed as percentiles rather than absolute categories. Our calculator is designed for adults aged 18 and above.</div>
+      <div class="faq-a">Standard adult BMI categories do not apply to children. For individuals under 20, age- and sex-specific BMI percentile charts are used instead. A child's BMI is compared to other children of the same age and sex, and results are expressed as percentiles rather than absolute categories. Our calculator is designed for adults aged 18 and above.</div>
     </div>
 
     <div class="faq-item">
@@ -873,7 +859,7 @@ footer a:hover{color:var(--a1);}
    STATE
 ═══════════════════════════════════ */
 var currentUnit   = "metric";
-var currentGender = "male";
+
 
 var TIPS = {
   underweight:{
@@ -923,9 +909,16 @@ var TIPS = {
 };
 
 /* ═══════════════════════════════════
-   UNIT & GENDER TOGGLE
+   UNIT TOGGLE
 ═══════════════════════════════════ */
+function hideBMI(){
+  var results=document.getElementById("resultsWrap");
+  results.classList.remove("show");
+  results.style.display="none";
+}
+document.querySelectorAll(".num-input").forEach(input=>input.addEventListener("input",hideBMI));
 function setUnit(u){
+  hideBMI();
   currentUnit = u;
   document.getElementById("btnMetric").classList.toggle("active",   u==="metric");
   document.getElementById("btnImperial").classList.toggle("active", u==="imperial");
@@ -936,16 +929,13 @@ function setUnit(u){
   document.getElementById("heightUnit").textContent = u==="metric" ? "cm" : "ft / in";
   document.getElementById("weightUnit").textContent = u==="metric" ? "kg" : "lbs";
 }
-function setGender(g){
-  currentGender = g;
-  document.getElementById("btnMale").classList.toggle("active",   g==="male");
-  document.getElementById("btnFemale").classList.toggle("active", g==="female");
-}
+
 
 /* ═══════════════════════════════════
    CALCULATE
 ═══════════════════════════════════ */
 function calculateBMI(){
+  hideBMI();
   var heightM, weightKg;
 
   if(currentUnit === "metric"){
@@ -957,14 +947,18 @@ function calculateBMI(){
     heightM  = hcm / 100;
     weightKg = wkg;
   } else {
-    var ft   = parseFloat(document.getElementById("heightFt").value) || 0;
-    var inch = parseFloat(document.getElementById("heightIn").value) || 0;
-    var lbs  = parseFloat(document.getElementById("weightLbs").value);
-    if((!ft && !inch) || !lbs){
-      showToast("Please enter valid height and weight!"); return;
+    var ft = document.getElementById("heightFt").valueAsNumber;
+    var inches = document.getElementById("heightIn");
+    var inch = inches.value === "" ? 0 : inches.valueAsNumber;
+    var lbs = document.getElementById("weightLbs").valueAsNumber;
+    if(!Number.isInteger(ft) || ft<1 || !inches.validity.valid || !Number.isFinite(lbs)){
+      showToast("Enter whole feet, 0–11 inches and weight in pounds."); return;
     }
-    heightM  = ((ft * 12) + inch) * 0.0254;
-    weightKg = lbs * 0.453592;
+    heightM = (ft*12+inch)*0.0254;
+    weightKg = lbs*0.45359237;
+    if(heightM<0.5 || heightM>2.8 || weightKg<10 || weightKg>500){
+      showToast("Use 1 ft 8 in to 9 ft 2 in and 22.05–1102.31 lb."); return;
+    }
   }
 
   var bmi = weightKg / (heightM * heightM);
