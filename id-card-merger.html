@@ -14,7 +14,7 @@
 <title>ID Card Merger – Front and Back on One Page | ToolsAI Pro</title>
 <link rel="icon" type="image/png" href="1000425998.png">
 <meta name="description" content="Combine front and back photos of a voter ID or other card on one page. Use side-by-side or vertical layouts, preview an A4 sheet and save as JPG, PNG or WebP.">
-<meta name="keywords" content="ID card merger online, Aadhar card online merge, PAN card front and back join, ID document merger, free secure ID tool, merge ID card images, document merger free">
+<meta name="keywords" content="ID card merger online, Aadhaar card online merge, PAN card front and back join, ID document merger, free secure ID tool, merge ID card images, document merger free">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/id-card-merger.html">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -216,6 +216,9 @@ footer a:hover{color:var(--a1);}
   .oft-icon-wrap svg{width:20px;height:20px;}
   .oft-tool-name{font-size:10.5px;}
 }
+  .shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .shortcuts button{flex:1 1 128px;background:#25243f;color:#ebeaff;border:1px solid #6762ad;font:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:12px 6px;cursor:pointer}
+  .shortcuts button:hover,.shortcuts button:focus-visible{background:#48407d}
 </style>
 </head>
 <body>
@@ -238,7 +241,7 @@ footer a:hover{color:var(--a1);}
   <div class="breadcrumb"><a href="index.html">Home</a> › ID Card Merger</div>
   <div class="tool-badge">🪪 Free Document Tool</div>
   <h1><span>ID Card Merger</span><br>Front and Back on One Page</h1>
-  <p>Merge Aadhar card, PAN card or any ID document front and back into a single image — instantly, privately and completely free. No upload to any server.</p>
+  <p>Put both sides of a voter ID, Aadhaar or PAN card on one page. Choose a compact image for upload or a portrait A4 sheet for printing. Photos are processed in this browser.</p>
 </div>
 
 <!-- TOOL -->
@@ -280,16 +283,22 @@ footer a:hover{color:var(--a1);}
   </div><!-- /upload-grid -->
 
   <!-- OPTIONS -->
+  <div class="shortcuts" role="group" aria-label="Quick layouts">
+    <button type="button" onclick="applyLayout('vertical','auto')">Stack for upload</button>
+    <button type="button" onclick="applyLayout('horizontal','auto')">Side by side</button>
+    <button type="button" onclick="applyLayout('vertical','a4')">Print on A4</button>
+  </div>
+  <p id="layoutHint" role="status" style="font-size:13px;line-height:1.55;color:#c5c4da;margin:10px 0 16px"></p>
   <div class="options-row">
     <div class="opt-group">
-      <label class="opt-label">Merge Direction</label>
+      <label class="opt-label" for="dirSelect">Merge Direction</label>
       <select class="opt-select" id="dirSelect">
         <option value="horizontal">↔️ Horizontal (Side by Side)</option>
         <option value="vertical">↕️ Vertical (Top & Bottom)</option>
       </select>
     </div>
     <div class="opt-group">
-      <label class="opt-label">Download Format</label>
+      <label class="opt-label" for="fmtSelect">Download Format</label>
       <select class="opt-select" id="fmtSelect">
         <option value="jpeg">JPEG (Smaller Size)</option>
         <option value="png">PNG (Best Quality)</option>
@@ -297,7 +306,7 @@ footer a:hover{color:var(--a1);}
       </select>
     </div>
     <div class="opt-group">
-      <label class="opt-label">Output Canvas Size</label>
+      <label class="opt-label" for="sizeSelect">Output Canvas Size</label>
       <select class="opt-select" id="sizeSelect">
         <option value="auto">📐 Auto-Fit (Default)</option>
         <option value="a4">🖨️ A4 Sheet (Print Ready)</option>
@@ -338,7 +347,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="privacy-box">
       <span style="font-size:18px;">🔒</span>
-      <div class="privacy-text">100% Private — Your images are never uploaded to any server. All processing happens locally in your browser using Canvas API.</div>
+      <div class="privacy-text">The merger draws both photos locally. Downloaded files can remain on your device after closing this tab.</div>
     </div>
   </div>
 
@@ -362,7 +371,7 @@ footer a:hover{color:var(--a1);}
       <li>
         <div class="step-content">
           <strong>Upload Front Side</strong>
-          <span>Click the "Upload Front Side" box and select the front image of your ID card (Aadhar front, PAN card front, or any document). You can also drag & drop the image directly.</span>
+          <span>Click the "Upload Front Side" box and select the front image of your ID card (Aadhaar front, PAN card front, or any document). You can also drag & drop the image directly.</span>
         </div>
       </li>
       <li>
@@ -386,35 +395,12 @@ footer a:hover{color:var(--a1);}
     </ol>
   </div>
 
-  <!-- WHY USE -->
   <div class="seo-block">
-    <h2>✅ Why Use Our ID Card & Document Merger Tool?</h2>
-    <p>In today's digital India, uploading identity documents is a daily necessity — whether you are applying for a job, submitting KYC documents, opening a bank account or uploading forms on government portals. Most platforms ask for a single image containing both the front and back of your Aadhar card, PAN card, driving licence or passport. Taking a printout, scanning, and then re-uploading is slow and frustrating. Our free <strong>ID Card Merger</strong> eliminates all of that friction.</p>
-
-    <p>Our tool lets you <strong>merge Aadhar card front and back</strong> into one image in seconds — no software, no registration, no waiting. The same tool works for <strong>PAN card front and back join</strong>, voter ID, driving licence, employee ID, college ID and any other ID document. Simply upload both sides, select your merge direction and download the combined image instantly.</p>
-
-    <div class="highlight-box">
-      <p>🔒 <strong>Privacy First:</strong> Unlike most online tools, our <strong>free secure ID tool</strong> processes everything locally in your browser using the HTML5 Canvas API. Your sensitive identity documents are never transmitted over the internet, never stored on a server and never seen by anyone except you. This is our absolute commitment to your privacy.</p>
-    </div>
-
-    <h3>Key Features of Our ID Document Merger</h3>
-    <div class="feat-grid">
-      <div class="feat-item"><div class="feat-icon">↔️</div><div class="feat-title">Horizontal & Vertical Merge</div><div class="feat-desc">Choose side-by-side layout or top-bottom stacking depending on the portal's requirement.</div></div>
-      <div class="feat-item"><div class="feat-icon">📐</div><div class="feat-title">Auto Height Adjustment</div><div class="feat-desc">If front and back images have different heights, the canvas automatically adjusts for a clean, proportional result.</div></div>
-      <div class="feat-item"><div class="feat-icon">📏</div><div class="feat-title">Adjustable Gap</div><div class="feat-desc">Control the spacing between the two images with a smooth slider — from 0px to 80px.</div></div>
-      <div class="feat-item"><div class="feat-icon">💾</div><div class="feat-title">Multiple Formats</div><div class="feat-desc">Download as JPEG (smaller file), PNG (best quality) or WebP (modern web format).</div></div>
-      <div class="feat-item"><div class="feat-icon">🔒</div><div class="feat-title">100% Private</div><div class="feat-desc">Zero server upload. All merging happens inside your browser. Safe for sensitive documents like Aadhar and PAN.</div></div>
-      <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-title">Works on All Devices</div><div class="feat-desc">Fully optimised for mobile, tablet and desktop. No app download needed.</div></div>
-    </div>
-
-    <h3>Common Use Cases</h3>
-    <ul>
-      <li><strong>Aadhar Card Online Merge:</strong> Combine front and back of Aadhar card for KYC, loan applications, bank account opening and government portals.</li>
-      <li><strong>PAN Card Front and Back Join:</strong> Most income tax and financial platforms require a single image of PAN card — our tool makes it instant.</li>
-      <li><strong>ID Document Merger for Job Applications:</strong> Many HR portals and job application forms ask for a single ID document image.</li>
-      <li><strong>Driving Licence:</strong> Combine both sides for insurance, traffic forms and rental services.</li>
-      <li><strong>Student & Employee ID:</strong> Submit single-image ID for college verifications and office registrations.</li>
-    </ul>
+    <h2>Why is one side smaller than the other?</h2>
+    <p>Suppose the front is 1200 × 750 pixels and the back is 800 × 500. Stacking them with a 20 px gap gives a 1200 × 1270 image. The back stays 800 px wide, with 200 px of space on each side. Changing the gap will not even out their widths.</p>
+    <p>Crop the desk out of both photos first. If both have the same proportions, use the <a style="color:#c4beff" href="/image-resizer.html">Image Resizer</a> to reduce the wider copy to 800 pixels with the ratio locked. Stack them again for an 800 × 1020 result. Keep the originals if reducing the size makes small text hard to read.</p>
+    <h3>One image or a PDF?</h3>
+    <p>For a single JPEG field, choose JPEG and check the downloaded size. For a one-page PDF, put just the merged image into <a href="/images-to-pdf.html" style="color:#c4beff">Images to PDF</a>. If the form asks for two separate uploads, use the individual photos instead.</p>
   </div>
 
   <!-- FAQ -->
@@ -427,7 +413,7 @@ footer a:hover{color:var(--a1);}
     </div>
     <div class="faq-item">
       <div class="faq-q">Are my ID documents safe? Will they be uploaded to a server?</div>
-      <div class="faq-a">Your documents are 100% safe. The entire merging process happens locally in your browser using the HTML5 Canvas API. Your images are never uploaded to any server, never stored, and never transmitted over the internet. When you close the page, all image data is cleared automatically from your browser memory.</div>
+      <div class="faq-a">The merger processes both photos on your device. Check who will receive the copy, share only what they need and avoid using public computers for identity documents.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What image formats are supported?</div>
@@ -438,7 +424,7 @@ footer a:hover{color:var(--a1);}
       <div class="faq-a">No problem. The tool automatically handles different image sizes. For horizontal merge, the canvas height is set to the taller of the two images, and both images are centered vertically. For vertical merge, the canvas width is set to the wider image with centering applied. No distortion, no cropping.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Can I merge documents other than Aadhar and PAN cards?</div>
+      <div class="faq-q">Can I merge documents other than Aadhaar and PAN cards?</div>
       <div class="faq-a">Absolutely. This is a general-purpose ID card and document merger. It works for any two images — driving licence, voter ID, passport, employee ID, student card, insurance documents or any other two-sided document.</div>
     </div>
   </div>
@@ -461,7 +447,7 @@ footer a:hover{color:var(--a1);}
 </div>
 
 <footer>
-  <strong>ToolsAI Pro</strong> — Free Online Tools | No Signup | 100% Browser Based<br><br>
+  <strong>ToolsAI Pro</strong> — Free Online Tools | No Signup<br><br>
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="tools-hub.html">Tools Hub</a>
@@ -552,7 +538,27 @@ function checkReady() {
 }
 
 /* ── GAP SLIDER ── */
+function applyLayout(direction,size){
+  document.getElementById("dirSelect").value=direction;
+  document.getElementById("sizeSelect").value=size;
+  invalidatePreview();
+}
+function describeLayout(){
+  var print=document.getElementById("sizeSelect").value==="a4";
+  var across=document.getElementById("dirSelect").value==="horizontal";
+  var gap=Number(document.getElementById("gapSlider").value);
+  var note=across?"Front left, back right. ":"Front above back. ";
+  if(print) note+="2480 × 3508 px. Choose A4 and Fit to page in print preview.";
+  else if(frontImg && backImg){
+    var w=across?frontImg.width+gap+backImg.width:Math.max(frontImg.width,backImg.width);
+    var h=across?Math.max(frontImg.height,backImg.height):frontImg.height+gap+backImg.height;
+    note+=w+" × "+h+" px. Check the upload limit before sharing.";
+  }else note+="Auto-Fit uses the original image sizes.";
+  document.getElementById("layoutHint").textContent=note;
+}
+describeLayout();
 function invalidatePreview() {
+  describeLayout();
   document.getElementById("previewSection").style.display = "none";
 }
 ["dirSelect","sizeSelect"].forEach(function(id){
@@ -618,6 +624,8 @@ function downloadMerged() {
   var quality = fmt === "jpeg" ? 0.92 : undefined;
 
   var dataUrl = canvas.toDataURL(mime, quality);
+  if(dataUrl==="data:,"){showToast("Image too large. Try A4 Sheet or resize both images.");return;}
+  if(dataUrl.startsWith("data:image/png"))ext="png";
   var a = document.createElement("a");
   a.href     = dataUrl;
   a.download = "merged-id-card." + ext;
@@ -657,6 +665,7 @@ function resetTool() {
   sec.classList.remove("show");
 
   document.getElementById("mergeBtn").disabled = true;
+  describeLayout();
   showToast("Reset done.");
 }
 
