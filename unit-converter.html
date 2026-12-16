@@ -314,6 +314,7 @@ footer a:hover{color:var(--a1);}
 <div class="seo-wrap">
   <section class="seo-block">
     <h2>Convert a mixed measurement without losing inches</h2>
+    <p>For a return trip between units, use Swap to keep the original value. For example, one kilometre displays as about 0.62137 miles. Repeatedly typing a rounded value back into a calculator introduces a small error.</p>
     <p>For 5 feet 8 inches, calculate 5 × 12 + 8 = 68 inches. Convert 68 inches to centimetres to get 172.72 cm. Entering 5.8 feet gives 176.784 cm because 0.8 feet is 9.6 inches.</p>
     <p>Keep the full result until the final step. If a form accepts whole centimetres only, round 172.72 to 173.</p>
     <p><a style="color:#bdbaff" href="/bmi-calculator.html">Use a metric height in the BMI calculator →</a></p>
@@ -859,6 +860,7 @@ var historyTimer  = null;
 window.addEventListener("load", function(){ setCategory("length"); });
 
 function setCategory(cat){
+  clearTimeout(historyTimer);
   currentCat = cat;
   /* Tab styling */
   document.querySelectorAll(".cat-tab").forEach(function(el,i){
@@ -907,6 +909,7 @@ function convertTemp(val, from, to){
 }
 
 function convertFromLeft(){
+  clearTimeout(historyTimer);
   var val = parseFloat(document.getElementById("fromVal").value);
   var fu  = document.getElementById("fromUnit").value;
   var tu  = document.getElementById("toUnit").value;
@@ -915,24 +918,29 @@ function convertFromLeft(){
   var result = convertValue(val, fu, tu);
   var rounded = roundSmart(result);
   document.getElementById("toVal").value = rounded;
+  if(!Number.isFinite(result)){showToast("Result outside the supported range.");return;}
   flashInput("toVal");
   scheduleHistory(val, fu, rounded, tu);
 }
 
 function convertFromRight(){
+  clearTimeout(historyTimer);
   var val = parseFloat(document.getElementById("toVal").value);
   var fu  = document.getElementById("fromUnit").value;
   var tu  = document.getElementById("toUnit").value;
   if(isNaN(val)){ document.getElementById("fromVal").value = ""; return; }
   var result = convertValue(val, tu, fu);
   document.getElementById("fromVal").value = roundSmart(result);
+  if(!Number.isFinite(result)){showToast("Result outside the supported range.");return;}
   flashInput("fromVal");
   scheduleHistory(val, tu, roundSmart(result), fu);
 }
 
 function roundSmart(n){
   if(n === 0) return 0;
+  if(!Number.isFinite(n))return "";
   var abs = Math.abs(n);
+  if(abs>=1e12)return Number(n.toPrecision(12));
   if(abs >= 1000)      return Math.round(n * 100)/100;
   if(abs >= 1)         return Math.round(n * 10000)/10000;
   if(abs >= 0.001)     return Math.round(n * 1000000)/1000000;
@@ -989,7 +997,7 @@ function swapUnits(){
   var tv = document.getElementById("toVal").value;
   document.getElementById("fromVal").value = tv;
   document.getElementById("toVal").value   = fv;
-  if(tv) convertFromLeft();
+  clearTimeout(historyTimer);
   updateFormula();
 }
 
@@ -1059,6 +1067,7 @@ function copyHistItem(i){
 }
 
 function clearHistory(){
+  clearTimeout(historyTimer);
   convHistory = [];
   renderHistory();
   showToast("History cleared.");
@@ -1080,6 +1089,7 @@ function copyConversion(){
 }
 
 function clearInputs(){
+  clearTimeout(historyTimer);
   document.getElementById("fromVal").value = "";
   document.getElementById("toVal").value   = "";
   showToast("Cleared.");

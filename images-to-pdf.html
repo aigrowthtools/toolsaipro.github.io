@@ -138,7 +138,7 @@ footer a:hover{color:var(--a1);}
       <div class="uzs">JPG, PNG, WebP supported — select multiple images at once</div>
       <div class="uzb">Browse Images</div>
     </div>
-    <input type="file" id="imgInput" accept="image/*" multiple style="display:none">
+    <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
     <div class="thumb-grid" id="thumbGrid"></div>
     <div class="br">
       <button class="btn bp7" id="convertBtn" disabled>⚡ Convert to PDF</button>
@@ -159,6 +159,7 @@ footer a:hover{color:var(--a1);}
 <div class="seo-wrap">
   <section class="seo-block">
     <h2>Prepare phone photos for a single PDF</h2>
+    <p>For a three-page application, select a JPG cover, a PNG screenshot and a WebP receipt in that order. Check the thumbnail numbers before converting. Each image produces one page. Sizes can vary, so use Fit to page when printing on uniform paper.</p>
     <p>Photograph each page straight on. Crop the background and rotate sideways images before selecting them. Name the copies 01, 02 and 03 so you can check the order against the preview.</p>
     <p>Open the downloaded PDF and zoom in on the smallest text. If text was blurred in the photo, take a clearer photo before converting again.</p>
     <p><a style="color:#bdbaff" href="/pdf-merger.html">Combine the result with an existing PDF →</a></p>
@@ -469,7 +470,13 @@ document.getElementById("imgInput").addEventListener("change", function() {
   this.value = "";
 });
 
+var revision=0;
 function renderThumbs() {
+  revision++;
+  pdfResult=null;
+  document.getElementById("convResult").classList.remove("show");
+  document.getElementById("convProg").classList.remove("show");
+  document.querySelectorAll("#thumbGrid img").forEach(img=>URL.revokeObjectURL(img.src));
   var grid = document.getElementById("thumbGrid");
   grid.innerHTML = "";
   for (var i = 0; i < imgFiles.length; i++) {
@@ -500,13 +507,14 @@ function renderThumbs() {
 
 document.getElementById("clearBtn").addEventListener("click", function() {
   imgFiles = [];
-  document.getElementById("thumbGrid").innerHTML = "";
+  renderThumbs();
   document.getElementById("convResult").classList.remove("show");
   document.getElementById("convertBtn").disabled = true;
 });
 
 document.getElementById("convertBtn").addEventListener("click", async function() {
   if (imgFiles.length === 0) { showToast("Please add at least one image!"); return; }
+  var job=++revision;
   var pr = document.getElementById("convProg");
   var pf = document.getElementById("convFill");
   pr.classList.add("show");
@@ -514,12 +522,22 @@ document.getElementById("convertBtn").addEventListener("click", async function()
   try {
     var pdfDoc = await PDFLib.PDFDocument.create();
     for (var i = 0; i < imgFiles.length; i++) {
+      if(job!==revision)return;
       pf.style.width = ((i / imgFiles.length) * 90) + "%";
       var file = imgFiles[i];
       var ab = await file.arrayBuffer();
       var img;
       if (file.type === "image/png") {
         img = await pdfDoc.embedPng(ab);
+      } else if(file.type==="image/webp"){
+        var bitmap=await createImageBitmap(file);
+        var canvas=document.createElement("canvas");
+        canvas.width=bitmap.width;
+        canvas.height=bitmap.height;
+        canvas.getContext("2d").drawImage(bitmap,0,0);
+        bitmap.close();
+        var png=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+        img=await pdfDoc.embedPng(await png.arrayBuffer());
       } else {
         img = await pdfDoc.embedJpg(ab);
       }
@@ -527,13 +545,17 @@ document.getElementById("convertBtn").addEventListener("click", async function()
       page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
     }
     pf.style.width = "100%";
-    pdfResult = await pdfDoc.save();
+    var output=await pdfDoc.save();
+    if(job!==revision)return;
+    pdfResult=output;
     setTimeout(function() {
+      if(job!==revision)return;
       pr.classList.remove("show");
       document.getElementById("convResult").classList.add("show");
       showToast("PDF Created Successfully!");
     }, 400);
   } catch(e) {
+    if(job!==revision)return;
     pr.classList.remove("show");
     showToast("Error: " + e.message);
   }

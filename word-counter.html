@@ -441,7 +441,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="faq-item">
       <div class="faq-q">How are sentences counted?</div>
-      <div class="faq-a">Sentences are detected by splitting on terminal punctuation — full stops, exclamation marks and question marks — followed by a space or end of text. The counter handles common abbreviations and decimal numbers to avoid false positives. Multi-sentence quoted strings inside longer sentences are also handled correctly.</div>
+      <div class="faq-a">Try “आज बारिश है। घर चलें?” for two sentences and five words. A final phrase counts even without punctuation. Decimal points inside numbers stay together. Abbreviations can still affect the estimate. Words are space-separated groups containing letters or digits. Characters count Unicode code points.</div>
     </div>
 
     <div class="faq-item">
@@ -700,15 +700,15 @@ var STOP = new Set(["a","an","the","and","or","but","in","on","at","to","for","o
 /* ── CORE ANALYSIS ── */
 function analyze(text) {
   // Words
-  var words = text.trim().length === 0 ? [] : text.trim().split(/\s+/).filter(function(w){ return w.length > 0; });
+  var words = text.trim().length === 0 ? [] : text.trim().split(/\s+/).filter(function(w){ return /[\p{L}\p{N}]/u.test(w); });
   var wordCount = words.length;
 
   // Characters (including spaces)
-  var charCount = text.length;
+  var charCount = Array.from(text).length;
 
   // Sentences
-  var sentCount = text.trim().length === 0 ? 0 : (text.match(/[^.!?]*[.!?]+/g) || []).length;
-  if (sentCount === 0 && text.trim().length > 0) sentCount = 1;
+  var sentCount = text.replace(/(\d)\.(?=\d)/g,"$1·").split(/[.!?।॥。！？]+/u)
+    .filter(function(part){return /[\p{L}\p{N}]/u.test(part);}).length;
 
   // Paragraphs
   var paraCount = text.trim().length === 0 ? 0 : text.trim().split(/\n\s*\n/).filter(function(p){ return p.trim().length > 0; }).length;
@@ -719,13 +719,13 @@ function analyze(text) {
   var speakSec = Math.round((wordCount / 130) * 60);
 
   // Density (ratio of non-space chars to total)
-  var nonSpace = text.replace(/\s/g,"").length;
+  var nonSpace = Array.from(text.replace(/\s/g,"")).length;
   var density = charCount > 0 ? Math.round((nonSpace / charCount) * 100) : 0;
 
   // Top keywords
-  var freq = {};
+  var freq = Object.create(null);
   words.forEach(function(w){
-    var clean = w.toLowerCase().replace(/[^a-z0-9'-]/g,"");
+    var clean = w.toLowerCase().replace(/[^\p{L}\p{M}\p{N}'-]/gu,"");
     if (clean.length < 2) return;
     if (STOP.has(clean)) return;
     freq[clean] = (freq[clean] || 0) + 1;
