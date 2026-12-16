@@ -535,14 +535,20 @@ uploadZone.addEventListener("drop", function(e){
   else showToast("Please upload a valid PDF file.");
 });
 
+var loadRevision=0;
 function loadPdf(file){
+  removePdf(true);
+  var job=loadRevision;
+  if(typeof PDFLib==="undefined"){showError("PDF library unavailable. Reload and try again.");return;}
   var reader = new FileReader();
   reader.onload = function(e){
+    if(job!==loadRevision)return;
     pdfBytes = new Uint8Array(e.target.result);
     pdfName  = file.name.replace(/\.pdf$/i,"");
 
     /* Load with pdf-lib to get page count */
-    PDFLib.PDFDocument.load(pdfBytes, {ignoreEncryption: true}).then(function(doc){
+    PDFLib.PDFDocument.load(pdfBytes).then(function(doc){
+      if(job!==loadRevision)return;
       pdfDoc     = doc;
       totalPages = doc.getPageCount();
 
@@ -560,13 +566,15 @@ function loadPdf(file){
       resetResults();
       showToast("PDF loaded — " + totalPages + " pages found!");
     }).catch(function(err){
+      if(job!==loadRevision)return;
       alert("Could not read this PDF. It may be encrypted or corrupted.\n\nDetails: " + err.message);
     });
   };
   reader.readAsArrayBuffer(file);
 }
 
-function removePdf(){
+function removePdf(silent){
+  loadRevision++;
   pdfBytes = null; pdfDoc = null; pdfName = "document"; totalPages = 0;
   fileInput.value = "";
   document.getElementById("fileInfo").classList.remove("show");
@@ -575,7 +583,7 @@ function removePdf(){
   uploadZone.querySelector(".uz-sub").textContent   = "Click or drag & drop — PDF only";
   document.getElementById("splitBtn").disabled = true;
   resetResults();
-  showToast("PDF removed.");
+  if(!silent)showToast("PDF removed.");
 }
 
 /* ═════════════════════════════════
@@ -734,9 +742,10 @@ function renderResults(){
     card.className = "res-card";
     card.innerHTML =
       '<div class="rc-icon">📄</div>' +
-      '<div class="rc-name">' + r.name + '</div>' +
+      '<div class="rc-name"></div>' +
       '<span style="font-size:10px;color:var(--mu);display:block;margin-bottom:8px;">' + sizeKB + ' KB</span>' +
       '<button class="rc-dl" onclick="downloadOne(' + i + ')">⬇️ Download</button>';
+    card.querySelector(".rc-name").textContent=r.name;
     grid.appendChild(card);
   });
 
