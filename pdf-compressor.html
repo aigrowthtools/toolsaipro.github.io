@@ -248,7 +248,7 @@ footer a:hover{color:var(--a1);}
   <div class="breadcrumb"><a href="index.html">Home</a> › PDF Compressor</div>
   <div class="tool-badge">📦 Free PDF Tool</div>
   <h1>Free <span>PDF Compressor</span> Online<br>Reduce PDF Size Instantly</h1>
-  <p>Compress any PDF file directly in your browser — no server uploads, no watermarks, zero quality loss. Fast, private and completely free.</p>
+    <p>Best for scans. Each page becomes a JPEG image. Text search, links, editable fields and digital signatures will not carry over. Keep your original.</p>
 </div>
 
 <!-- TOOL -->
@@ -269,7 +269,7 @@ footer a:hover{color:var(--a1);}
   <div class="upload-zone" id="uploadZone">
     <span class="uz-icon">📄</span>
     <div class="uz-title">Drag & Drop your PDF here</div>
-    <div class="uz-sub">or click to browse — PDF files only<br>Works with any size PDF</div>
+    <div class="uz-sub">or click to browse — PDF files only<br>Large files need more device memory</div>
     <input type="file" class="file-inp" id="fileInput" accept=".pdf,application/pdf">
   </div>
 
@@ -370,11 +370,11 @@ footer a:hover{color:var(--a1);}
   <!-- HOW TO USE -->
   <div class="seo-block">
     <h2>📋 How to Use Our PDF Compressor — Step by Step Guide</h2>
-    <p>Compressing a PDF with ToolsAI Pro takes under 30 seconds and requires no technical knowledge. Here is the exact process:</p>
+    <p>Start with a copy. Processing time depends on page count and available memory.</p>
     <ol class="step-list">
       <li><div class="step-content"><strong>Upload Your PDF File</strong><span>Click the upload area or drag and drop your PDF file directly onto the box. The file is loaded instantly into your browser's local memory — it is never sent to any external server. PDF files of any size are supported.</span></div></li>
       <li><div class="step-content"><strong>Select Your Compression Level</strong><span>Choose from three levels: Low (preserves maximum quality with minimal size reduction — ideal for print-ready documents), Medium (the recommended balanced option for most use cases), or High (maximum compression for email attachments and portal uploads where file size is strictly limited).</span></div></li>
-      <li><div class="step-content"><strong>Click "Compress PDF" and Wait</strong><span>Hit the Compress PDF button and watch the real-time progress bar. Our browser-based engine processes your PDF using pdf-lib, optimising the internal structure and removing redundant data. The progress bar keeps you informed at every stage.</span></div></li>
+      <li><div class="step-content"><strong>Compress PDF</strong><span>Keep the tab open while the browser renders each page and builds a new PDF.</span></div></li>
       <li><div class="step-content"><strong>Review Results and Download</strong><span>Once complete, the result card shows your original size, compressed size and the exact amount saved — both in KB/MB and as a percentage. Click "Download Compressed PDF" to save the optimised file to your device.</span></div></li>
       <li><div class="step-content"><strong>Compress Another File</strong><span>Click "Compress Another File" to reset the tool and process a new PDF without refreshing the page. All previous file data is cleared automatically from browser memory.</span></div></li>
     </ol>
@@ -397,7 +397,7 @@ footer a:hover{color:var(--a1);}
     </div>
 
     <h3>How Much Can You Reduce a PDF's Size?</h3>
-    <p>The compression ratio depends significantly on the content of your PDF. PDFs that contain many high-resolution embedded images (like scanned documents, brochures or presentations) typically compress by 40–70% or more. PDFs that contain primarily text with minimal images (like legal contracts or plain reports) may compress by 10–30%, as text is already stored efficiently in the PDF format. Our tool applies structural optimisation, removes metadata and optimises object streams to achieve the maximum possible compression without re-rendering or degrading the document's readable content.</p>
+    <p>If a 2 MB scan needs to fit a 500 KB limit, try Medium first. Open the output and check the smallest print, stamps and QR codes. If it still exceeds the limit, try High on the original. A text-only PDF may grow because every page becomes an image.</p>
   </div>
 
   <!-- PRIVACY -->
@@ -427,7 +427,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="faq-item">
       <div class="faq-q">Does compressing a PDF decrease its quality?</div>
-      <div class="faq-a">It depends on the compression level chosen and the content of your PDF. Our tool performs structural compression — optimising the PDF's internal object streams, removing redundant metadata and applying lossless compression to text and vector elements. This does not reduce the visual quality of text or vector graphics. For PDFs containing embedded images, some quality reduction may occur at the High compression level, as image data is optimised more aggressively. For text-heavy documents (reports, forms, contracts), quality is fully preserved at all compression levels.</div>
+      <div class="faq-a">Yes. Every level converts pages to JPEG. Low preserves more detail. Compare a page at full zoom before sharing. Keep the original for searchable or signed documents.</div>
     </div>
 
     <div class="faq-item">
@@ -442,7 +442,7 @@ footer a:hover{color:var(--a1);}
 
     <div class="faq-item">
       <div class="faq-q">How much will my PDF size be reduced?</div>
-      <div class="faq-a">Compression results vary by document type. PDFs with many embedded images (scanned documents, brochures, presentation exports) typically achieve 30–70% size reduction. Text-only PDFs (contracts, reports) typically achieve 10–30% reduction. The result card after compression shows you the exact original size, compressed size and bytes saved so you know precisely what was achieved.</div>
+      <div class="faq-a">Scans often shrink. A text document may become larger after conversion to images. Compare both sizes before downloading and keep the searchable copy.</div>
     </div>
 
     <div class="faq-item">
@@ -522,9 +522,15 @@ uploadZone.addEventListener("drop", function(e){
   else showToast("Please upload a valid PDF file.");
 });
 
+var revision=0;
 function loadFile(file){
+  removeFile(true);
+  var ticket=revision;
+  fileInput.value="";
   var reader = new FileReader();
+  reader.onerror=function(){if(ticket===revision)showToast("Cannot read file.");};
   reader.onload = function(e){
+    if(ticket!==revision)return;
     pdfFileBytes = new Uint8Array(e.target.result);
     pdfName      = file.name.replace(/\.pdf$/i, "");
 
@@ -547,24 +553,30 @@ function loadFile(file){
   reader.readAsArrayBuffer(file);
 }
 
-function removeFile(){
+function removeFile(silent){
+  revision++;
   pdfFileBytes = null; compressedBytes = null; pdfName = "document";
   fileInput.value = "";
   document.getElementById("fileInfo").classList.remove("show");
   uploadZone.classList.remove("has-file");
   uploadZone.querySelector(".uz-title").textContent = "Drag & Drop your PDF here";
   uploadZone.querySelector(".uz-sub").textContent   =
-    "or click to browse — PDF files only\nWorks with any size PDF";
+    "or click to browse — PDF files only\nLarge files need more device memory";
   document.getElementById("compressBtn").disabled = true;
   document.getElementById("resultCard").classList.remove("show");
   document.getElementById("progWrap").classList.remove("show");
-  showToast("File removed.");
+  if(!silent)showToast("File removed.");
 }
 
 /* ═══════════════════════════
    LEVEL SELECTOR
 ═══════════════════════════ */
 function setLevel(level, el){
+  revision++;
+  compressedBytes=null;
+  document.getElementById("resultCard").classList.remove("show");
+  document.getElementById("progWrap").classList.remove("show");
+  document.getElementById("compressBtn").disabled=!pdfFileBytes;
   compLevel = level;
   document.querySelectorAll(".level-btn").forEach(function(b){
     b.classList.remove("active");
@@ -584,13 +596,14 @@ function compressPdf(){
   setProg(5, "Loading PDF with pdf.js...");
 
   /* Small delay so the UI can repaint before heavy work starts */
-  setTimeout(function(){ runCompression(); }, 60);
+  var job=++revision;
+  setTimeout(function(){ if(job===revision)runCompression(job); }, 60);
 }
 
 /* ═══════════════════════════════════════════════
    CORE COMPRESSION PIPELINE
 ═══════════════════════════════════════════════ */
-async function runCompression(){
+async function runCompression(job){
   var origSize = pdfFileBytes.length;
   var quality  = QUALITY[compLevel];
   var scale    = SCALE[compLevel];
@@ -599,7 +612,7 @@ async function runCompression(){
   try {
     /* ── STEP 1: Load with pdf.js (FIX: .slice(0) prevents buffer detachment!) ── */
     setProg(10, "Parsing PDF structure...");
-    var loadingTask = pdfjsLib.getDocument({ data: pdfFileBytes.slice(0) });
+    var loadingTask = pdfjsLib.getDocument({ isEvalSupported:false, data: pdfFileBytes.slice(0) });
     pdfJs = await loadingTask.promise;
     var numPages = pdfJs.numPages;
 
@@ -607,6 +620,7 @@ async function runCompression(){
     var jpegImages = [];   /* [{dataUrl, width, height}] */
 
     for(var i = 1; i <= numPages; i++){
+      if(job!==revision)return;
       var pct = 10 + Math.round(((i - 1) / numPages) * 65);
       setProg(pct, "Rendering page " + i + " of " + numPages + "...");
 
@@ -634,8 +648,8 @@ async function runCompression(){
 
       jpegImages.push({
         dataUrl: dataUrl,
-        width:   viewport.width,
-        height:  viewport.height
+        width:   viewport.width / scale,
+        height:  viewport.height / scale
       });
 
       /* Free canvas memory */
@@ -643,10 +657,12 @@ async function runCompression(){
     }
 
     /* ── STEP 4: Build new PDF with pdf-lib ── */
+    if(job!==revision)return;
     setProg(78, "Assembling compressed PDF...");
     var newPdf = await PDFLib.PDFDocument.create();
 
     for(var j = 0; j < jpegImages.length; j++){
+      if(job!==revision)return;
       setProg(78 + Math.round((j / jpegImages.length) * 17),
               "Embedding page " + (j+1) + " of " + jpegImages.length + "...");
 
@@ -670,14 +686,18 @@ async function runCompression(){
     }
 
     /* ── STEP 5: Save ── */
+    if(job!==revision)return;
     setProg(96, "Saving compressed PDF...");
-    compressedBytes = await newPdf.save({ useObjectStreams: true });
+    var output = await newPdf.save({ useObjectStreams: true });
+    if(job!==revision)return;
+    compressedBytes=output;
 
     /* ── SHOW RESULTS ── */
     setProg(100, "Done!");
     showResults(origSize, compressedBytes.length);
 
   } catch(err){
+    if(job!==revision)return;
     document.getElementById("progWrap").classList.remove("show");
     document.getElementById("compressBtn").disabled = false;
     console.error("Compression error:", err);
@@ -696,6 +716,9 @@ async function runCompression(){
    SHOW RESULTS
 ═══════════════════════════ */
 function showResults(origSize, compSize){
+  var job=revision;
+  document.querySelector("#resultCard .res-title").textContent=compSize>=origSize?
+    "No reduction. Keep the original.":"Smaller PDF ready. Check readability.";
   var saved    = origSize - compSize;
   var savedPct = Math.max(0, ((saved / origSize) * 100)).toFixed(1);
   var barRatio = Math.max(5, Math.round((compSize / origSize) * 100));
@@ -708,14 +731,15 @@ function showResults(origSize, compSize){
   /* Animated comparison bar */
   document.getElementById("scCompBar").style.width = "100%";
   setTimeout(function(){
-    document.getElementById("scCompBar").style.width = barRatio + "%";
+    document.getElementById("scCompBar").style.width = Math.min(100,barRatio) + "%";
   }, 200);
 
   setTimeout(function(){
+    if(job!==revision)return;
     document.getElementById("progWrap").classList.remove("show");
     document.getElementById("resultCard").classList.add("show");
     document.getElementById("compressBtn").disabled = false;
-    showToast("✅ Done! Saved " + fmtSize(Math.max(0, saved)) +
+    showToast(saved<=0?"Output is not smaller.":"Saved " + fmtSize(Math.max(0, saved)) +
               " (" + savedPct + "%)");
     document.getElementById("resultCard")
       .scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -741,13 +765,14 @@ function downloadCompressed(){
    RESET
 ═══════════════════════════ */
 function resetTool(){
+  revision++;
   pdfFileBytes = null; compressedBytes = null; pdfName = "document";
   fileInput.value = "";
   document.getElementById("fileInfo").classList.remove("show");
   uploadZone.classList.remove("has-file");
   uploadZone.querySelector(".uz-title").textContent = "Drag & Drop your PDF here";
   uploadZone.querySelector(".uz-sub").textContent   =
-    "or click to browse — PDF files only\nWorks with any size PDF";
+    "or click to browse — PDF files only\nLarge files need more device memory";
   document.getElementById("compressBtn").disabled = true;
   document.getElementById("resultCard").classList.remove("show");
   document.getElementById("progWrap").classList.remove("show");

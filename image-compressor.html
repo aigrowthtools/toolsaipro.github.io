@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Image Compressor Online | ToolsAI Pro</title>
   <link rel="icon" type="image/png" href="1000425998.png">  
-<meta name="description" content="Compress JPG, PNG and WebP images online for free. Reduce image file size by up to 80% without losing quality. No signup, no software, instant results.">
+<meta name="description" content="Resize JPG, PNG and WebP images locally, compare file sizes and preview your result before downloading.">
 <meta name="keywords" content="image compressor online free, reduce image size, compress JPG online, compress PNG free, reduce photo size, image optimizer">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/image-compressor.html">
@@ -134,7 +134,7 @@ footer a:hover{color:var(--a1);}
   <div class="breadcrumb"><a href="index.html">Home</a> › Image Compressor</div>
   <div class="tool-badge">🗜️ Free Image Tool</div>
   <h1>Free <span>Image Compressor</span> Online</h1>
-  <p>Reduce JPG, PNG and WebP image file size by up to 80% without losing visible quality. No signup, no software, instant results — 100% free and private.</p>
+  <p>Resize a photo or screenshot and compare the output size before downloading. PNG keeps transparency. WebP converts to JPEG with a white background.</p>
 </div>
 
 <div class="tool-wrap">
@@ -147,22 +147,22 @@ footer a:hover{color:var(--a1);}
     <div class="uz" id="uzComp">
       <div class="uzi">🖼️</div>
       <div class="uzt">Upload Your Image</div>
-      <div class="uzs">JPG, PNG, WebP supported — any file size</div>
+      <div class="uzs">JPG, PNG, WebP supported — size limited by device memory</div>
       <div class="uzb">Choose Image</div>
     </div>
-    <input type="file" id="compInput" accept="image/*" style="display:none">
+    <input type="file" id="compInput" accept="image/png,image/jpeg,image/webp" style="display:none">
 
     <div class="settings" id="compSettings">
       <span class="slabel">Compression Settings</span>
       <div class="slr">
         <span>Quality:</span>
-        <input type="range" id="qualSlider" min="10" max="100" value="75">
+        <input type="range" aria-label="JPEG quality" id="qualSlider" min="10" max="100" value="75">
         <div class="slv" id="qualVal">75%</div>
       </div>
       <div class="qual-hint" id="qualHint">Recommended — good balance of quality and size</div>
       <div class="slr">
         <span>Max Width:</span>
-        <input type="range" id="widthSlider" min="200" max="4000" value="1920" step="100">
+        <input type="range" aria-label="Maximum width" id="widthSlider" min="200" max="4000" value="1920" step="10">
         <div class="slv" id="widthVal">1920px</div>
       </div>
       <div class="br">
@@ -176,7 +176,7 @@ footer a:hover{color:var(--a1);}
     </div>
 
     <div class="ra ok" id="compResult">
-      <div style="font-weight:700;color:var(--a3);font-size:15px;margin-bottom:14px;">✅ Image Compressed Successfully!</div>
+      <div style="font-weight:700;color:var(--a3);font-size:15px;margin-bottom:14px;"><span id="sizeMessage" role="status"></span></div>
       <div class="result-stats">
         <div class="stat-box"><div class="stat-val" id="origSize">-</div><div class="stat-lbl">Original Size</div></div>
         <div class="stat-box"><div class="stat-val" id="compSize">-</div><div class="stat-lbl">Compressed</div></div>
@@ -192,9 +192,9 @@ footer a:hover{color:var(--a1);}
 <div class="seo-wrap">
 
   <div class="seo-block">
-    <h2>🗜️ About Image Compressor Tool</h2>
-    <p>The ToolsAI Pro Image Compressor is a free, browser-based tool that reduces the file size of your JPG, PNG and WebP images while maintaining excellent visual quality. Whether you are a web developer optimising images for faster page loads, a blogger reducing photo sizes for quicker uploads, a student compressing assignment images for email submission, or simply someone who wants to save storage space on their device — this tool is designed to help you.</p>
-    <p>Our Image Compressor uses the HTML5 Canvas API to re-encode your images at your chosen quality level and maximum dimensions. This process can reduce image file sizes by anywhere from 40% to 85% depending on the original image content and your quality settings. The result is a smaller file that looks virtually identical to the original at standard viewing sizes.</p>
+    <h2>How to fit a photo under a 200 KB limit</h2>
+    <p>Check the required dimensions first. For a 2400 × 1600 JPG, try 1200 px at 75% quality. The result will be 1200 × 800. If your form requires that width, keep it fixed and try 65% next. Zoom in on small details before submitting.</p>
+    <p>For a transparent PNG, use the width slider. PNG encoding ignores the JPEG quality control. A smaller width reduces detail, so keep the original if you need full resolution. Changing the settings clears your previous download.</p>
     <p>All processing is done entirely within your web browser. Your images are never uploaded to any server, never stored online and never accessible to anyone else. This makes our tool completely safe for personal photos, confidential business images and sensitive documents.</p>
   </div>
 
@@ -254,7 +254,7 @@ footer a:hover{color:var(--a1);}
     <h2>❓ Frequently Asked Questions</h2>
     <div class="faq-item">
       <div class="faq-q">Will compressing an image make it look worse?</div>
-      <div class="faq-a">At quality settings of 70% and above, the visual difference between the original and compressed image is very minimal and barely noticeable at normal viewing sizes on screens. Only at very low quality settings below 50% does image degradation become clearly visible. For most use cases, 75% quality is the sweet spot.</div>
+      <div class="faq-a">JPEG encoding can blur small text and introduce blocks along sharp edges. Compare the preview at full size. For screenshots, keep a PNG at its original width if the upload limit allows.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What image formats does the compressor support?</div>
@@ -262,7 +262,7 @@ footer a:hover{color:var(--a1);}
     </div>
     <div class="faq-item">
       <div class="faq-q">How much can I reduce my image file size?</div>
-      <div class="faq-a">The amount of compression depends on the original image content and your quality setting. On average, at 75% quality, most photographs can be reduced by 50 to 70% in file size. Images with lots of detail may compress less, while images with solid colours or simple backgrounds may compress more.</div>
+      <div class="faq-a">Results depend on detail and how much compression was applied previously. A photo saved by a messaging app may already be small. Compare the output with the original before replacing it.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Can I compress images on my phone?</div>
@@ -499,6 +499,16 @@ function showToast(m) {
 
 var compFile = null;
 var compURL = null;
+var version = 0;
+function invalidate(){
+  version++;
+  compURL = null;
+  document.getElementById("compResult").classList.remove("show");
+  document.getElementById("previewWrap").classList.remove("show");
+}
+["qualSlider","widthSlider","resetBtn"].forEach(function(id){
+  document.getElementById(id).addEventListener(id==="resetBtn"?"click":"input",invalidate);
+});
 
 document.getElementById("uzComp").addEventListener("click", function() {
   document.getElementById("compInput").click();
@@ -507,7 +517,19 @@ document.getElementById("uzComp").addEventListener("click", function() {
 document.getElementById("compInput").addEventListener("change", function() {
   var f = this.files[0];
   if (!f) return;
+  invalidate();
+  this.value="";
+  if(!["image/png","image/jpeg","image/webp"].includes(f.type)){
+    compFile=null;
+    document.getElementById("compSettings").classList.remove("show");
+    showToast("Choose a JPG, PNG or WebP image.");
+    return;
+  }
   compFile = f;
+  var slider=document.getElementById("qualSlider");
+  slider.disabled=f.type==="image/png";
+  slider.dispatchEvent(new Event("input"));
+  if(slider.disabled)document.getElementById("qualHint").textContent="PNG keeps transparency. Adjust Max Width to resize.";
   document.getElementById("compSettings").classList.add("show");
   document.getElementById("compResult").classList.remove("show");
   document.getElementById("previewWrap").classList.remove("show");
@@ -546,33 +568,46 @@ document.getElementById("compressBtn").addEventListener("click", function() {
   if (!compFile) return;
   var quality = parseInt(document.getElementById("qualSlider").value) / 100;
   var maxWidth = parseInt(document.getElementById("widthSlider").value);
+  invalidate();
+  var job=version;
+  function fail(){if(job===version)showToast("Cannot process this image. Try a smaller, valid file.");}
   var reader = new FileReader();
+  reader.onerror=fail;
   reader.onload = function(e) {
     var img = new Image();
+    img.onerror=fail;
     img.onload = function() {
+      if(job!==version)return;
       var w = img.width;
       var h = img.height;
       if (w > maxWidth) {
-        h = Math.round(h * maxWidth / w);
+        h = Math.max(1,Math.round(h * maxWidth / w));
         w = maxWidth;
       }
       var canvas = document.getElementById("compCanvas");
       canvas.width = w;
       canvas.height = h;
       var ctx = canvas.getContext("2d");
+      if(!ctx)return fail();
+      if(compFile.type!=="image/png"){
+        ctx.fillStyle="white";
+        ctx.fillRect(0,0,w,h);
+      }
       ctx.drawImage(img, 0, 0, w, h);
       var mime = compFile.type === "image/png" ? "image/png" : "image/jpeg";
       compURL = canvas.toDataURL(mime, quality);
+      if(compURL==="data:,"){compURL=null;return fail();}
       document.getElementById("previewWrap").classList.add("show");
       var origKB = (compFile.size / 1024).toFixed(1);
-      var compBytes = Math.round(compURL.length * 0.75);
+      var compBytes = atob(compURL.split(",")[1]).length;
       var compKB = (compBytes / 1024).toFixed(1);
       var saved = Math.max(0, Math.round((1 - compBytes / compFile.size) * 100));
       document.getElementById("origSize").textContent = origKB + " KB";
       document.getElementById("compSize").textContent = compKB + " KB";
       document.getElementById("savedPct").textContent = saved + "%";
       document.getElementById("compResult").classList.add("show");
-      showToast("Compressed! Saved " + saved + "% of original size.");
+      document.getElementById("sizeMessage").textContent = w+" × "+h+" px • "+
+        (compBytes>=compFile.size?"No reduction. Keep the original or reduce width.":(compFile.size-compBytes).toLocaleString()+" bytes saved");
     };
     img.src = e.target.result;
   };
