@@ -19,19 +19,7 @@
 <meta property="og:url" content="https://toolsaipro.in/sip-calculator.html">
 <meta property="og:site_name" content="ToolsAI Pro">
 
-<!-- FAQ Schema -->
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org","@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"What is SIP?","acceptedAnswer":{"@type":"Answer","text":"SIP (Systematic Investment Plan) is a method of investing a fixed amount in mutual funds every month. It benefits from rupee cost averaging and the power of compounding over time."}},
-    {"@type":"Question","name":"What is the SIP formula?","acceptedAnswer":{"@type":"Answer","text":"SIP Maturity = P × {[(1+i)^n − 1] ÷ i} × (1+i), where P = monthly SIP amount, i = monthly interest rate (annual rate ÷ 12 ÷ 100), n = number of months."}},
-    {"@type":"Question","name":"How much will ₹5000 SIP give in 10 years?","acceptedAnswer":{"@type":"Answer","text":"₹5,000/month SIP at 12% annual return for 10 years gives a maturity value of approximately ₹11.62 lakhs. Total invested = ₹6 lakhs, wealth gained = ₹5.62 lakhs."}},
-    {"@type":"Question","name":"Is SIP better than FD?","acceptedAnswer":{"@type":"Answer","text":"SIP in equity mutual funds has historically given 12–15% returns over long periods compared to FD rates of 6–7.5%. SIP also benefits from compounding over long durations, making it better for wealth creation goals of 5+ years."}},
-    {"@type":"Question","name":"Is this SIP calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. No signup, no hidden charges. Works on all devices including mobile."}}
-  ]
-}
-</script>
+
 
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -280,7 +268,7 @@ footer strong{color:var(--a1);}
     <div class="tool-badge">📈 Free Investment Tool</div>
     <h1>Free Online <span>SIP Calculator</span></h1>
     <p>Calculate your mutual fund SIP returns instantly — see invested amount, estimated wealth gain and total maturity value. Plan any financial goal with confidence.</p>
-    <div class="hint-box">💡 <b>Try it:</b> ₹5,00,000/month SIP @ 12% for 10 years = ₹11.62 Lakhs maturity!</div>
+    <div class="hint-box">💡 <b>Try it:</b> ₹5,000/month SIP @ 12% for 10 years ≈ ₹11.62 lakh estimated value</div>
   </div>
 
   <!-- TOOL -->
@@ -297,53 +285,54 @@ footer strong{color:var(--a1);}
     <!-- GOAL PRESETS -->
     <span class="presets-label">⚡ Quick Goal Presets</span>
     <div class="presets-row">
-      <button class="preset-btn" onclick="applyPreset(3000,12,5,'Emergency Fund')">🛡️ Emergency Fund</button>
-      <button class="preset-btn" onclick="applyPreset(5000,12,10,'Child Education')">🎓 Child Education</button>
-      <button class="preset-btn" onclick="applyPreset(10000,12,20,'Retirement')">🏖️ Retirement</button>
-      <button class="preset-btn" onclick="applyPreset(2000,15,7,'Dream Car')">🚗 Dream Car</button>
-      <button class="preset-btn" onclick="applyPreset(15000,12,15,'Home Down Payment')">🏠 Home Down</button>
+      <button class="preset-btn" onclick="applyPreset(3000,12,5,this)">🛡️ Emergency Fund</button>
+      <button class="preset-btn" onclick="applyPreset(5000,12,10,this)">🎓 Child Education</button>
+      <button class="preset-btn" onclick="applyPreset(10000,12,20,this)">🏖️ Retirement</button>
+      <button class="preset-btn" onclick="applyPreset(2000,15,7,this)">🚗 Dream Car</button>
+      <button class="preset-btn" onclick="applyPreset(15000,12,15,this)">🏠 Home Down</button>
     </div>
 
     <!-- INPUTS -->
     <div class="inp-grid">
       <div class="inp-group">
-        <label class="inp-label">Monthly SIP Amount <span class="inp-val" id="lbl-sip">₹5,000</span></label>
+        <label class="inp-label" id="label-sip" for="inp-sip">Monthly SIP Amount <span class="inp-val" id="lbl-sip">₹5,000</span></label>
         <div class="inp-wrap">
-          <input type="number" class="calc-inp" id="inp-sip" value="5000" min="100" max="1000000" oninput="syncSlider('sip');calcSIP()">
+          <input type="number" class="calc-inp" required id="inp-sip" value="5000" min="100" max="1000000" oninput="syncSlider('sip');calcSIP()">
           <span class="inp-suffix">₹</span>
         </div>
-        <input type="range" class="inp-range" id="sl-sip" min="100" max="200000" step="100" value="5000" oninput="syncInput('sip');calcSIP()">
+        <input type="range" class="inp-range" aria-labelledby="label-sip" id="sl-sip" min="100" max="1000000" step="1" value="5000" oninput="syncInput('sip');calcSIP()">
       </div>
 
       <div class="inp-group">
-        <label class="inp-label">Expected Return (p.a.) <span class="inp-val" id="lbl-rate">12%</span></label>
+        <label class="inp-label" id="label-rate" for="inp-rate">Expected Return (p.a.) <span class="inp-val" id="lbl-rate">12%</span></label>
         <div class="inp-wrap">
-          <input type="number" class="calc-inp" id="inp-rate" value="12" min="1" max="40" step="0.5" oninput="syncSlider('rate');calcSIP()">
+          <input type="number" class="calc-inp" required id="inp-rate" value="12" min="0" max="40" step="0.01" oninput="syncSlider('rate');calcSIP()">
           <span class="inp-suffix">%</span>
         </div>
-        <input type="range" class="inp-range" id="sl-rate" min="1" max="40" step="0.5" value="12" oninput="syncInput('rate');calcSIP()">
+        <input type="range" class="inp-range" aria-labelledby="label-rate" id="sl-rate" min="0" max="40" step="0.01" value="12" oninput="syncInput('rate');calcSIP()">
       </div>
 
       <div class="inp-group">
-        <label class="inp-label">Time Period <span class="inp-val" id="lbl-years">10 Years</span></label>
+        <label class="inp-label" id="label-years" for="inp-years">Time Period <span class="inp-val" id="lbl-years">10 Years</span></label>
         <div class="inp-wrap">
-          <input type="number" class="calc-inp" id="inp-years" value="10" min="1" max="40" oninput="syncSlider('years');calcSIP()">
+          <input type="number" class="calc-inp" required id="inp-years" value="10" min="1" max="40" oninput="syncSlider('years');calcSIP()">
           <span class="inp-suffix">Yrs</span>
         </div>
-        <input type="range" class="inp-range" id="sl-years" min="1" max="40" step="1" value="10" oninput="syncInput('years');calcSIP()">
+        <input type="range" class="inp-range" aria-labelledby="label-years" id="sl-years" min="1" max="40" step="1" value="10" oninput="syncInput('years');calcSIP()">
       </div>
 
       <!-- Step-up SIP (optional) -->
       <div class="inp-group">
-        <label class="inp-label">Annual Step-up % <span class="inp-val" id="lbl-step">0%</span></label>
+        <label class="inp-label" id="label-step" for="inp-step">Annual Step-up % <span class="inp-val" id="lbl-step">0%</span></label>
         <div class="inp-wrap">
-          <input type="number" class="calc-inp" id="inp-step" value="0" min="0" max="50" step="1" placeholder="0" oninput="syncSlider('step');calcSIP()">
+          <input type="number" class="calc-inp" required id="inp-step" value="0" min="0" max="50" step="1" placeholder="0" oninput="syncSlider('step');calcSIP()">
           <span class="inp-suffix">%</span>
         </div>
-        <input type="range" class="inp-range" id="sl-step" min="0" max="50" step="1" value="0" oninput="syncInput('step');calcSIP()">
+        <input type="range" class="inp-range" aria-labelledby="label-step" id="sl-step" min="0" max="50" step="1" value="0" oninput="syncInput('step');calcSIP()">
       </div>
     </div>
 
+    <div role="status" id="sipError"></div>
     <button class="calc-btn" onclick="calcSIP()">📈 Calculate SIP Returns</button>
 
     <!-- RESULTS -->
@@ -427,231 +416,29 @@ footer strong{color:var(--a1);}
 
   <!-- SEO CONTENT -->
   <div class="seo-wrap">
-
-    <div class="seo-block">
-      <h2>📈 What is SIP and How Does It Work?</h2>
-      <p>SIP stands for <strong>Systematic Investment Plan</strong>. It is the most popular way Indians invest in mutual funds — by putting a fixed amount every month into a chosen fund, automatically on a set date. Think of it as an auto-debit: ₹5,000 leaves your account every 5th of the month and gets invested in the market.</p>
-      <p>What makes SIP so powerful is the combination of two financial forces: <strong>Rupee Cost Averaging</strong> and <strong>Compounding</strong>. Because you invest the same amount every month regardless of market conditions, you automatically buy more units when markets are down and fewer when they are up — averaging out your cost over time. And because your returns themselves start earning returns, the growth accelerates dramatically over long periods.</p>
-
-      <div class="hl-box hlb-info">
-        <div class="hb-head">💡 SIP Formula</div>
-        <p><strong>M = P × {[(1+i)ⁿ − 1] ÷ i} × (1+i)</strong><br><br>
-        M = Maturity value &nbsp;|&nbsp; P = Monthly SIP amount &nbsp;|&nbsp; i = Monthly interest rate (Annual Rate ÷ 12 ÷ 100) &nbsp;|&nbsp; n = Number of months (Years × 12)</p>
+    <section class="seo-block">
+      <h2>What could ₹5,000 a month grow to?</h2>
+      <p>Set the annual step-up to zero. Over ten years you make 120 deposits totalling ₹6,00,000. With an assumed annual rate of 12% the estimated gain is ₹5,61,695. Try 6% to see how sensitive your plan is to the rate.</p>
+      <div style="overflow-x:auto">
+      <table class="ex-table">
+        <thead><tr><th>Years</th><th>Deposits (0%)</th><th>At 6%</th><th>At 12%</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>₹3,00,000</td><td>₹3,50,594</td><td>₹4,12,432</td></tr>
+          <tr><td>10</td><td>₹6,00,000</td><td>₹8,23,494</td><td>₹11,61,695</td></tr>
+          <tr><td>15</td><td>₹9,00,000</td><td>₹14,61,364</td><td>₹25,22,880</td></tr>
+          <tr><td>20</td><td>₹12,00,000</td><td>₹23,21,755</td><td>₹49,95,740</td></tr>
+          <tr><td>25</td><td>₹15,00,000</td><td>₹34,82,295</td><td>₹94,88,175</td></tr>
+          <tr><td>30</td><td>₹18,00,000</td><td>₹50,47,688</td><td>₹1,76,49,569</td></tr>
+        </tbody>
+      </table>
       </div>
-
-      <h3>SIP Calculation Example</h3>
-      <p>For a <strong>₹5,000/month SIP at 12% annual return for 10 years:</strong></p>
-      <p>i = 12 ÷ 12 ÷ 100 = 0.01 &nbsp;|&nbsp; n = 10 × 12 = 120 months</p>
-      <p>M = 5000 × {[(1.01)¹²⁰ − 1] ÷ 0.01} × 1.01 = <strong style="color:var(--sip);">₹11,61,695</strong></p>
-      <p>Total invested = ₹6,00,000. Wealth gained = <strong>₹5,61,695</strong> — nearly equal to your entire investment, earned purely through compounding!</p>
-    </div>
-
-    <div class="seo-block">
-      <h2>📋 How to Use This SIP Calculator — Step by Step</h2>
-      <ol class="step-list">
-        <li><div class="sc"><strong>Enter Monthly SIP Amount</strong><span>Type the amount you want to invest every month, or drag the slider. Even ₹500/month is a great start. The tool supports any amount from ₹100 to ₹10 lakhs per month.</span></div></li>
-        <li><div class="sc"><strong>Set Expected Return Rate</strong><span>Enter the annual return you expect from your mutual fund. Large-cap equity funds have historically given 10–12%. Mid/small-cap funds have given 14–18%. Debt funds give 6–8%. Use 12% as a conservative baseline for equity funds.</span></div></li>
-        <li><div class="sc"><strong>Choose Investment Period</strong><span>Enter the number of years you plan to stay invested. SIP works best over long durations — the real wealth creation happens after year 7 onward. The calculator supports 1 to 40 years.</span></div></li>
-        <li><div class="sc"><strong>Add Annual Step-up (Optional)</strong><span>Step-up SIP means you increase your SIP amount by a fixed percentage every year. For example, a 10% step-up means your ₹5,000/month SIP becomes ₹5,500 in Year 2, ₹6,050 in Year 3, and so on. This dramatically increases your final maturity value.</span></div></li>
-        <li><div class="sc"><strong>Use Goal Presets</strong><span>Click any of the quick preset buttons (Emergency Fund, Child Education, Retirement, Dream Car, Home Down Payment) to instantly load optimised values for that specific financial goal.</span></div></li>
-        <li><div class="sc"><strong>View Year-wise Growth</strong><span>Click "Show Table" to see a year-by-year breakdown of your investment — invested amount cumulative, estimated returns and total portfolio value at the end of each year.</span></div></li>
-      </ol>
-      <div class="hl-box hlb-warn">
-        <div class="hb-head">⚠️ Disclaimer</div>
-        <p>SIP returns are market-linked and not guaranteed. Past performance of mutual funds does not guarantee future results. This calculator provides estimates based on the entered rate of return for planning purposes only. Please consult a SEBI-registered financial advisor before investing.</p>
-      </div>
-    </div>
-
-    <div class="seo-block">
-      <h2>💰 SIP Return Table — ₹5,000/Month at Various Returns</h2>
-      <div style="overflow-x:auto;max-width:100%" tabindex="0"><table class="ex-table">
-        <tr><th>Duration</th><th>Invested</th><th>@ 10%</th><th>@ 12%</th><th>@ 15%</th></tr>
-        <tr><td>5 Years</td><td>₹3.00L</td><td class="hl">₹3.87L</td><td class="hl">₹4.08L</td><td class="gr">₹4.45L</td></tr>
-        <tr><td>10 Years</td><td>₹6.00L</td><td class="hl">₹10.33L</td><td class="hl">₹11.62L</td><td class="gr">₹13.93L</td></tr>
-        <tr><td>15 Years</td><td>₹9.00L</td><td class="hl">₹20.89L</td><td class="hl">₹25.23L</td><td class="gr">₹33.40L</td></tr>
-        <tr><td>20 Years</td><td>₹12.00L</td><td class="hl">₹38.28L</td><td class="hl">₹49.96L</td><td class="gr">₹75.79L</td></tr>
-        <tr><td>25 Years</td><td>₹15.00L</td><td class="hl">₹66.47L</td><td class="hl">₹94.88L</td><td class="gr">₹1.60Cr</td></tr>
-        <tr><td>30 Years</td><td>₹18.00L</td><td class="hl">₹1.13Cr</td><td class="hl">₹1.76Cr</td><td class="gr">₹3.50Cr</td></tr>
-      </table></div>
-
-      <div class="hl-box hlb-green">
-        <div class="hb-head">✅ The Power of Starting Early</div>
-        <p>₹5,000/month for 30 years at 12% = <strong>₹1.76 Crore</strong>. The same ₹5,000/month started 10 years later (only 20 years) gives <strong>₹49.96 Lakhs</strong>. Those 10 extra years of compounding create an additional <strong>₹1.26 Crore</strong> of wealth — from exactly the same monthly investment. <strong>Starting today, even with a small amount, is always better than waiting to start big.</strong></p>
-      </div>
-    </div>
-
-    <div class="seo-block">
-      <h2>❓ Frequently Asked Questions</h2>
-
-      <div class="faq-section">
-        <div class="faq-item open">
-          <div class="faq-q" onclick="toggleFaq(0)">
-            <span class="faq-q-text">How much will ₹5,000 SIP give after 10 years?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              At <strong>12% annual return</strong>: Total invested = ₹6,0,0,000. Maturity value = <strong>₹11,61,695</strong>. Wealth gained = ₹5,61,695.<br><br>
-              At <strong>15% return</strong>: Maturity = ₹13,93,000. At <strong>10% return</strong>: Maturity = ₹10,33,000.<br><br>
-              Use the calculator above and type 5000 as monthly SIP, 12 as rate and 10 as years. The result appears instantly with a full year-wise breakdown.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(1)">
-            <span class="faq-q-text">What is Step-up SIP and should I use it?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              A Step-up SIP (also called Top-up SIP) increases your monthly investment by a fixed percentage every year. As your salary grows, your SIP grows with it.<br><br>
-              Example: ₹5,00,000/month with 10% annual step-up over 20 years @ 12% return gives approximately <strong>₹1.05 Crore</strong> vs ₹49.96 Lakhs without step-up — more than double the wealth from the same starting SIP amount.<br><br>
-              You can enable step-up in our calculator by entering the desired annual increase percentage in the "Annual Step-up %" field.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(2)">
-            <span class="faq-q-text">What return rate should I assume for SIP calculations?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Standard assumptions used by Indian financial planners:<br><br>
-              <strong>Large-cap equity funds:</strong> 10–12% (conservative to moderate)<br>
-              <strong>Flexi/multi-cap funds:</strong> 12–14%<br>
-              <strong>Mid-cap equity funds:</strong> 13–16%<br>
-              <strong>Small-cap equity funds:</strong> 15–18% (aggressive, higher risk)<br>
-              <strong>Debt/Liquid funds:</strong> 6–8%<br>
-              <strong>Hybrid/Balanced funds:</strong> 9–11%<br><br>
-              For long-term goals (10+ years), <strong>12% is a widely used conservative estimate</strong> for diversified equity funds. For planning purposes, always use a rate slightly below what you expect as a safety margin.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(3)">
-            <span class="faq-q-text">Is SIP better than FD (Fixed Deposit)?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              For <strong>short-term goals (less than 3 years)</strong>: FD is safer and more predictable. SIP returns are market-linked and can be negative in the short term.<br><br>
-              For <strong>long-term goals (5+ years)</strong>: Equity SIP has historically delivered significantly higher returns (10–15%) compared to FD rates (6–7.5%). Additionally, SIP returns benefit from compounding, while FD interest is taxable as income.<br><br>
-              After 3 years, equity mutual fund SIP gains are taxed at 10% LTCG (above ₹1 lakh), which is lower than your income tax slab applicable to FD interest. <strong>For building long-term wealth, SIP in diversified equity funds is generally more effective than FD.</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(4)">
-            <span class="faq-q-text">Is this SIP calculator free and accurate?</span>
-            <span class="faq-icon">+</span>
-          </div>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Yes, completely free with no signup, no limits and no watermarks. The calculator uses the standard SIP compounding formula recognised by AMFI (Association of Mutual Funds in India) and used by all major fund houses.<br><br>
-              <strong>Note:</strong> Results are estimates based on the entered constant rate of return. Actual mutual fund returns vary year to year based on market performance. This tool is for planning and goal-setting purposes — always verify with your fund's actual NAV history before making investment decisions.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="seo-block">
-      <h2>📊 SIP vs Lump Sum — Which is Better?</h2>
-      <p>Many investors are confused about whether to invest via SIP or put a large amount in all at once. Both approaches have their own advantages and limitations, and the right choice depends entirely on your specific financial situation.</p>
-
-      <h3>Advantages of SIP</h3>
-      <p><strong>Rupee Cost Averaging</strong> is SIP's greatest advantage. When markets fall, your fixed monthly capital buys more units. When markets rise, it buys fewer units. This automatically optimises your average purchase cost without requiring any market timing. This is why long-term SIP investors consistently outperform those who try to time the market perfectly.</p>
-      <p>The second major advantage is <strong>financial discipline</strong>. Once a SIP is set up, investments happen automatically every month. There is no need to manually invest each month — and more importantly, no temptation to delay with thoughts like "I'll invest when the market falls a bit more." This psychological advantage is enormously powerful for long-term wealth creation.</p>
-
-      <h3>Advantages of Lump Sum</h3>
-      <p>If you have a large amount available and the market is significantly down, a lump sum investment can be more effective. Historical data shows that markets always recover from lower levels — so investing a lump sum after a major correction can generate higher returns than a staggered SIP approach.</p>
-      <p>The problem, however, is that nobody can consistently predict market bottoms — not even professional fund managers. This is why most financial advisors recommend using an <strong>STP (Systematic Transfer Plan) even for large amounts</strong> — park the lump sum in a liquid fund first, then transfer monthly into an equity fund to get SIP-like averaging benefits.</p>
-
-      <div style="overflow-x:auto;max-width:100%" tabindex="0"><table class="ex-table">
-        <tr><th>Factor</th><th>SIP</th><th>Lump Sum</th></tr>
-        <tr><td>Market Timing Risk</td><td class="gr">✅ Eliminated</td><td>❌ High risk</td></tr>
-        <tr><td>Discipline Required</td><td class="gr">✅ Auto-debit</td><td>⚠️ Manual</td></tr>
-        <tr><td>Best for</td><td class="gr">Monthly salary investors</td><td>Bonus/windfall</td></tr>
-        <tr><td>Minimum Amount</td><td class="gr">₹100/month</td><td>₹5,000+</td></tr>
-        <tr><td>Rupee Cost Averaging</td><td class="gr">✅ Yes</td><td>❌ No</td></tr>
-        <tr><td>Psychological Ease</td><td class="gr">✅ Set & forget</td><td>⚠️ Requires timing</td></tr>
-      </table></div>
-    </div>
-
-    <div class="seo-block">
-      <h2>🏆 Best SIP Strategies for Different Goals</h2>
-      <h3>🎓 Child Education — 15+ Years Away</h3>
-      <p>Education costs in India double every 8–10 years due to education-specific inflation. An engineering college costing ₹5 lakh per year today could cost ₹15–20 lakh per year in 15 years. To beat this education inflation, you need an aggressive growth strategy that outpaces the rising costs.</p>
-      <ul>
-        <li><strong>Recommended SIP:</strong> ₹5,000–₹15,000/month depending on target corpus</li>
-        <li><strong>Fund type:</strong> Diversified equity / Mid-cap for first 10 years, then gradually shift to hybrid</li>
-        <li><strong>Target return assumption:</strong> 12–14%</li>
-        <li><strong>Pro tip:</strong> Start step-up SIP with 10% annual increase to match salary growth</li>
-      </ul>
-
-      <h3>🏖️ Retirement Corpus — 20–30 Years Away</h3>
-      <p>Retirement planning highlights the immense impact of compounding wealth over extended durations. An individual initiating a monthly investment of ₹3,000 at age 25 can accumulate approximately <strong>₹3.5 Crore</strong> by age 60 (assuming a 12% annual return rate) from an aggregated principal investment of only ₹12.6 Lakhs.</p>
-      <ul>
-        <li><strong>Recommended SIP:</strong> At least 15–20% of your monthly income</li>
-        <li><strong>Fund type:</strong> Index fund + mid-cap combination</li>
-        <li><strong>Target return:</strong> 11–13% for diversified portfolio</li>
-        <li><strong>Pro tip:</strong> Increase SIP amount with every salary hike — step-up SIP of 10–15% per year</li>
-      </ul>
-
-      <h3>🏠 Home Down Payment — 5–7 Years</h3>
-      <p>For a medium-term goal of 5–7 years, investing entirely in pure equity SIP is slightly risky because markets can be significantly down exactly when you need the money. A balanced, diversified approach is more prudent for this timeline.</p>
-      <ul>
-        <li><strong>Recommended:</strong> 60% equity SIP + 40% debt fund SIP</li>
-        <li><strong>Target return:</strong> 9–11% blended</li>
-        <li><strong>Exit strategy:</strong> Gradually shift accumulated assets to stable debt structures 1-2 years before your goal to shield capital from volatility.</li>
-      </ul>
-
-      <div class="hl-box hlb-green">
-        <div class="hb-head">✅ Golden Rule of SIP</div>
-        <p><strong>"Time in market beats timing the market."</strong> The most critical decision in systematic investing is maintaining regular execution through standard cycles rather than attempting complex portfolio adjustments. Sticking to the timeline guarantees total capture of subsequent recovery waves.</p>
-      </div>
-    </div>
-
-    <div class="seo-block">
-      <h2>💡 Common SIP Myths — Busted!</h2>
-      <h3>Myth 1: "SIP is only for small investors"</h3>
-      <p>Fact: SIP minimum ₹100/month se shuru ho sakta hai, lekin koi maximum limit nahi hai. HNI (High Net Worth Individuals) also allocate substantial recurring monthly tranches through automatic frameworks. SIP is an investment methodology, not a limitation on capital capacity.</p>
-
-      <h3>Myth 2: "Market is at an all-time high, so pause your SIP"</h3>
-      <p>Fact: Trying to time SIP entry destroys the core benefit of rupee cost averaging. If you only invest when markets are down, you are not smarter than the average investor — you are simply lucky or unlucky. Consistent SIP investors have historically outperformed investors who try to time the market by pausing and resuming investments based on market levels.</p>
-
-      <h3>Myth 3: "Short-term investments yield massive compounding gains"</h3>
-      <p>Fact: In the short term (1–3 years), equity trends are highly volatile and can produce negative returns. The true acceleration of compounding value manifests prominently after <strong>the 7-year milestone</strong>. Short horizons are better managed through stable debt instruments.</p>
-
-      <h3>Myth 4: "Choosing the top-rated fund is everything"</h3>
-      <p>Fact: Fund selection matters, but consistency and investment tenure matter far more. A 20-year regular SIP in an average fund produces significantly better wealth than a 5-year SIP in an excellent fund. Even a simple Nifty 50 index fund SIP, held consistently for 15+ years, outperforms 80% of actively managed portfolios after costs and taxes.</p>
-
-      <div class="hl-box hlb-info">
-        <div class="hb-head">📌 How to Start SIP in India</div>
-        <p><strong>Step 1:</strong> Complete your online KYC onboarding using standard identity registration documents.<br>
-        <strong>Step 2:</strong> Create an account on any SEBI-registered digital investment portal.<br>
-        <strong>Step 3:</strong> Select an optimal diversified fund matching your risk baseline.<br>
-        <strong>Step 4:</strong> Set your recurring monthly value and align the automated billing date close to your salary credit day.<br>
-        <strong>Step 5:</strong> Authorize the auto-debit mandate and let the long-term wealth creation cycle run smoothly.</p>
-      </div>
-    </div>
-
-    <div class="seo-block">
-      <h2>⚡ Why Choose ToolsAI Pro SIP Calculator?</h2>
-      <p>While many computational panels exist online, ToolsAI Pro provides custom design configurations mapped to modern investment goals:</p>
-      <ul>
-        <li><strong>Step-up SIP support:</strong> Accurately maps salary progress by supporting variable annual step-up configurations.</li>
-        <li><strong>5 Goal Presets:</strong> Instant preset allocation setups optimized to process dynamic goals instantly.</li>
-        <li><strong>Year-wise Growth Table:</strong> Full transparency with structured annual breakdowns splitting capital inputs, interest earnings, and compounding totals.</li>
-        <li><strong>100% Privacy:</strong> No calculations ever communicate with servers. Everything runs strictly in your private local browser environment without login blocks.</li>
-        <li><strong>Mobile Optimized:</strong> Clean slider nodes calibrated for smooth screen interaction across responsive dimensions.</li>
-      </ul>
-    </div>
+      <h3>Why do two calculators give different answers?</h3>
+      <p>This calculator adds each deposit at the start of the month and divides the annual rate by 12. At 12%, the first ₹5,000 becomes ₹5,050 after one month. The next deposit brings the balance to ₹10,050 before the second month’s growth. A calculator that deposits money at month-end gives each payment one less month of growth.</p>
+      <h3>How does a step-up change the result?</h3>
+      <p>Try two years at 0% with a 10% step-up. You pay ₹5,000 each month in year one and ₹5,500 in year two. The total of ₹1,26,000 includes ₹6,000 in extra contributions. Now change only the return to see the estimated investment gain separately.</p>
+      <h3>Can the actual value be lower?</h3>
+      <p>Yes. These examples assume steady growth. Mutual fund values fluctuate and you can lose money, even below the 0% example. The tool does not separately deduct fees or taxes or adjust for inflation. The preset rates are illustrations and carry no guarantee.</p>
+    </section>
   </div>
 
   <!-- DYNAMIC COMPONENT LOADER: OTHER FREE TOOLS -->
@@ -661,7 +448,7 @@ footer strong{color:var(--a1);}
         <span style="font-size:22px;">🛠️</span>
         <span class="oft-title-txt">Other Free Tools</span>
       </div>
-      <p class="oft-sub">All free — no signup, no uploads, 100% private &amp; browser-based.</p>
+      <p class="oft-sub">Explore more free tools. No signup required.</p>
       
       <!-- Connected directly to scripts array selector layout -->
       <div class="oft-grid" id="oftGrid"></div>
@@ -713,7 +500,13 @@ function calcSIP(){
   var years=parseFloat(document.getElementById("inp-years").value)||0;
   var stepPct=parseFloat(document.getElementById("inp-step").value)||0;
   updateLabels();
-  if(!P||!annR||!years)return;
+  var error=document.getElementById("sipError");
+  if(document.querySelector(".calc-inp:invalid")){
+    document.getElementById("resultSection").classList.remove("show");
+    error.textContent="Enter ₹100–₹10,00,000 in whole rupees, a 0–40% return (up to two decimals), 1–40 whole years and a whole 0–50% step-up.";
+    return;
+  }
+  error.textContent="";
 
   var i=annR/12/100;
   var totalValue=0,totalInvested=0;
@@ -753,7 +546,6 @@ function calcSIP(){
   drawPie(totalInvested,gain);
   buildGrowthTable(yearData);
   document.getElementById("resultSection").classList.add("show");
-  showToast("✅ Maturity = "+fmtCur(totalValue));
 }
 
 /* ══ PIE ══ */
@@ -761,10 +553,11 @@ function drawPie(inv,ret){
   var canvas=document.getElementById("sipPie");
   var ctx=canvas.getContext("2d");
   ctx.clearRect(0,0,140,140);
-  var total=inv+ret,cx=70,cy=70,r=60,gap=0.05;
+  var total=inv+ret,cx=70,cy=70,r=60,gap=0;
   var data=[{v:inv,c:"#06b6d4"},{v:ret,c:"#10b981"}];
   var start=-Math.PI/2;
   data.forEach(function(seg){
+    if(seg.v<=0)return;
     var sweep=(seg.v/total)*Math.PI*2-gap;
     ctx.beginPath();ctx.moveTo(cx,cy);
     ctx.arc(cx,cy,r,start+gap/2,start+gap/2+sweep);
@@ -794,9 +587,9 @@ function toggleGrowth(){
 }
 
 /* ══ PRESETS ══ */
-function applyPreset(sip,rate,years,name){
+function applyPreset(sip,rate,years,button){
   document.querySelectorAll(".preset-btn").forEach(function(b){b.classList.remove("active");});
-  event.target.classList.add("active");
+  button.classList.add("active");
   document.getElementById("inp-sip").value=sip;
   document.getElementById("sl-sip").value=sip;
   document.getElementById("inp-rate").value=rate;
@@ -811,6 +604,7 @@ function applyPreset(sip,rate,years,name){
 
 /* ══ RESET ══ */
 function resetCalc(){
+  document.getElementById("sipError").textContent="";
   document.getElementById("resultSection").classList.remove("show");
   document.getElementById("inp-sip").value=5000;
   document.getElementById("sl-sip").value=5000;
