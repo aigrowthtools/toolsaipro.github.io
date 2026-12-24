@@ -12,9 +12,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Color Picker &amp; Palette Generator | ToolsAI Pro</title>
+<title>Color Picker and Palette Generator | ToolsAI Pro</title>
  <link rel="icon" type="image/png" href="1000425998.png">   
-<meta name="description" content="Free advanced color picker with HEX, RGB, HSL, CMYK codes, palette generator, contrast checker and color wheel. Perfect for designers and developers.">
+<meta name="description" content="Enter a HEX color to get RGB, HSL and CMYK values. Compare black and white text contrast and generate matching palettes.">
 <meta name="keywords" content="color picker online free, color palette generator, hex to rgb converter, color wheel, brand color picker, contrast checker, CMYK color">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/color-picker.html">
@@ -170,8 +170,8 @@ footer a:hover{color:var(--a1);}
 <div class="page-hero">
   <div class="breadcrumb"><a href="/">Home</a> › Color Picker</div>
   <div class="tool-badge">🎨 Premium Color Tool</div>
-  <h1>Advanced <span>Color Picker</span><br>& Palette Generator</h1>
-  <p>Pick any color, get instant HEX, RGB, HSL and CMYK codes, generate matching palettes, check contrast ratios — all free, all in one tool.</p>
+  <h1><span>Color Picker</span> and Palette Generator</h1>
+  <p>Try #777777 as a background. White text falls just short of the 4.5:1 WCAG AA threshold for normal text, while black text passes. Check the badges before choosing a text color.</p>
 </div>
 
 <div class="tool-wrap">
@@ -693,8 +693,8 @@ function updateAll(hex) {
   var bs=document.getElementById("blackOnColor");
   ws.style.background=fullHex;
   bs.style.background=fullHex;
-  document.getElementById("whiteRatio").textContent=cont.white.toFixed(1)+":1";
-  document.getElementById("blackRatio").textContent=cont.black.toFixed(1)+":1";
+  document.getElementById("whiteRatio").textContent=cont.white.toFixed(2)+":1";
+  document.getElementById("blackRatio").textContent=cont.black.toFixed(2)+":1";
 
   var badges="";
   var wAA=cont.white>=4.5, wAAA=cont.white>=7;

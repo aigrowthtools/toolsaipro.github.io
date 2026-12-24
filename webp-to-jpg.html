@@ -12,9 +12,9 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WebP to JPG, PNG and Image Format Converter | ToolsAI Pro</title>
+<title>WebP to JPG Converter | ToolsAI Pro</title>
   <link rel="icon" type="image/png" href="1000425998.png">  
-<meta name="description" content="Convert WebP and other supported image formats online in your browser. Choose an output format and download your image.">
+<meta name="description" content="Convert WebP images to JPG in your browser. Preview the white background on transparent areas or choose PNG to keep transparency.">
 <meta name="keywords" content="WebP to JPG converter online free, convert WebP to JPEG, WebP to PNG, AVIF converter, image format converter, change image format online">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://toolsaipro.in/webp-to-jpg.html">
@@ -143,8 +143,8 @@ footer a:hover{color:var(--a1);}
 <div class="page-hero">
   <div class="breadcrumb"><a href="/">Home</a> › All-in-One Image Converter</div>
   <div class="tool-badge">🔄 All-in-One Converter</div>
-  <h1>Free <span>All-in-One</span><br>Image Converter</h1>
-  <p>Convert WebP, AVIF, JPG, PNG, GIF and BMP images to any format instantly. Live side-by-side preview, no signup, no server upload — completely free and 100% private.</p>
+  <h1><span>WebP to JPG</span> Converter</h1>
+  <p>Choose JPG for a photo upload that requires JPEG. Transparent areas turn white. For a logo with a transparent background, choose PNG instead.</p>
 </div>
 
 <div class="tool-wrap">
@@ -153,7 +153,7 @@ footer a:hover{color:var(--a1);}
       <div class="shi">🔄</div>
       <div>
         <div class="sht">All-in-One Image Converter</div>
-        <div class="shs">Upload WebP, AVIF, JPG, PNG, GIF or BMP — convert to any format</div>
+        <div class="shs">Upload WebP, AVIF, JPG, PNG, GIF or BMP — choose an available output format</div>
       </div>
     </div>
 
@@ -256,7 +256,7 @@ footer a:hover{color:var(--a1);}
       <div class="feat-item"><div class="feat-icon">🔒</div><div class="feat-title">100% Private</div><div class="feat-desc">Your images are never uploaded to any server. All conversion happens locally in your browser using JavaScript.</div></div>
       <div class="feat-item"><div class="feat-icon">⚡</div><div class="feat-title">Instant Conversion</div><div class="feat-desc">Live side-by-side preview appears immediately. Convert and download in under 3 seconds.</div></div>
       <div class="feat-item"><div class="feat-icon">🆓</div><div class="feat-title">Completely Free</div><div class="feat-desc">No payment, no subscription, no account required. Free for everyone with no usage limits.</div></div>
-      <div class="feat-item"><div class="feat-icon">🎯</div><div class="feat-title">4 Output Formats</div><div class="feat-desc">Convert to JPG, PNG, WebP or AVIF — all four major modern image formats supported.</div></div>
+      <div class="feat-item"><div class="feat-icon">🎯</div><div class="feat-title">Output formats</div><div class="feat-desc">Choose JPG, PNG, WebP or AVIF where supported by your browser.</div></div>
       <div class="feat-item"><div class="feat-icon">📱</div><div class="feat-title">Works on Mobile</div><div class="feat-desc">Fully optimised for Android and iOS. Convert images directly from your phone gallery.</div></div>
       <div class="feat-item"><div class="feat-icon">👁️</div><div class="feat-title">Live Side-by-Side Preview</div><div class="feat-desc">See both the original and converted images side by side with file size comparison before downloading.</div></div>
     </div>
@@ -264,7 +264,7 @@ footer a:hover{color:var(--a1);}
       <p>✅ <strong>Zero server uploads.</strong> Your image files are read directly by your browser's JavaScript engine, converted using the HTML5 Canvas API, and returned as a downloadable file — all without any data leaving your device at any point.</p>
     </div>
     <div class="info-box">
-      <p>ℹ️ <strong>Note on AVIF output:</strong> AVIF encoding support depends on your browser. Chrome 85+ and Firefox 93+ support AVIF encoding. If your browser does not support AVIF output, the tool will automatically fall back to WebP to ensure you always get a result.</p>
+      <p>ℹ️ <strong>Note on AVIF output:</strong> A browser can open AVIF images without being able to create them. If AVIF output is unavailable, choose WebP, PNG or JPG.</p>
     </div>
   </div>
 
@@ -327,7 +327,7 @@ footer a:hover{color:var(--a1);}
     </div>
     <div class="faq-item">
       <div class="faq-q">Does the converter support AVIF output on all browsers?</div>
-      <div class="faq-a">AVIF encoding support depends on your specific browser and version. Chrome version 85 and above, Firefox version 93 and above, and recent versions of Edge support AVIF encoding. If your browser does not support AVIF output encoding, the tool will automatically fall back to WebP format to ensure you always receive a converted file. JPG and PNG output work in every modern browser without any limitations.</div>
+      <div class="faq-a">A browser can open AVIF images without being able to create them. If AVIF output is unavailable, choose WebP, PNG or JPG.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">Does the converter work on iPhone and Android phones?</div>
@@ -576,6 +576,13 @@ var fmtMap = {
 };
 
 Object.keys(fmtMap).forEach(function(fmt) {
+  // Canvas silently returns PNG when the requested encoder is unavailable.
+  var mime = getMime(fmt);
+  if (!document.createElement("canvas").toDataURL(mime).startsWith("data:" + mime + ";")) {
+    fmtMap[fmt].disabled = true;
+    fmtMap[fmt].textContent = fmt.toUpperCase() + " unavailable";
+    return;
+  }
   fmtMap[fmt].addEventListener("click", function() {
     outputFormat = fmt;
     Object.keys(fmtMap).forEach(function(k) { fmtMap[k].classList.remove("active"); });
@@ -679,14 +686,13 @@ document.getElementById("convertBtn").addEventListener("click", function() {
           ? canvas.toDataURL(mime, quality)
           : canvas.toDataURL(mime);
       } catch(err) {
-        // Fallback to WebP if AVIF not supported
-        if (outputFormat === "avif") {
-          convertedURL = canvas.toDataURL("image/webp", 0.92);
-          showToast("AVIF not supported by browser — saved as WebP instead.");
-        } else {
-          showToast("Conversion error: " + err.message);
-          return;
-        }
+        showToast("Conversion error: " + err.message);
+        return;
+      }
+      if (!convertedURL.startsWith("data:" + mime + ";")) {
+        convertedURL = null;
+        showToast("Could not encode this image. Try another format or a smaller image.");
+        return;
       }
 
       // Show converted preview
@@ -714,8 +720,6 @@ document.getElementById("dlBtn").addEventListener("click", function() {
   if (!convertedURL) return;
   var extMap = {jpg:".jpg", png:".png", webp:".webp", avif:".avif"};
   var ext = extMap[outputFormat] || ".jpg";
-  // Check if fallback to webp happened
-  if (outputFormat === "avif" && convertedURL.indexOf("image/webp") !== -1) ext = ".webp";
   var a = document.createElement("a");
   a.href = convertedURL;
   a.download = "converted-toolsaipro" + ext;
